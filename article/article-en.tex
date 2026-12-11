@@ -1,0 +1,380 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{english}
+\setotherlanguage{russian}
+\setmainfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\newfontfamily\cyrillicfont{cmunrm.otf}[BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\setmonofont{cmuntt.otf}
+\newfontfamily\cyrillicfonttt{cmuntt.otf}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{caption}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[section]{placeins}
+\usepackage[style=numeric,sorting=none,backend=biber,giveninits=true,maxbibnames=5]{biblatex}
+\addbibresource{references.bib}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.12em}
+\setlength{\emergencystretch}{1.5em}
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{prop}{Proposition}
+\newcommand{\birelu}{\operatorname{BiReLU}}
+\newcommand{\relu}[1]{\left[#1\right]_+}
+\newcommand{\val}{\mathrm{val}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\E}{\mathbb{E}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\title{Compilation of Static Routing\\with Nonlinearity Before Aggregation}
+\newcommand{\AuthorName}{}
+\newcommand{\AuthorAffiliation}{}
+\date{}
+\hypersetup{pdftitle={Compilation of Static Routing with Nonlinearity Before Aggregation}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Compilation of Static Routing\\[3pt] with Nonlinearity Before Aggregation\par}
+\ifx\AuthorName\empty\else
+\vspace{5pt}\AuthorName\par\AuthorAffiliation\par
+\fi
+\end{center}
+\smallskip
+\noindent\textbf{Abstract.}
+We study a multilayer classifier whose hidden units take a weighted average of scalar nonlinear responses. Each unit shares one scale and one bias across input coordinates and learns a static routing distribution. On CIFAR-10, factorized routing logits reduce the parameter count from 570,570 to 36,426 and yield 50.58\% test accuracy compared with 50.81\% for the full dense control. Dense controls achieve higher accuracy on MNIST and Fashion-MNIST in the corresponding comparisons. At deployment, materializing the routing probabilities can largely offset the storage benefit of factorized logits. We compile a trained layer into explicit routes and groupwise tail masses. A common prefix representation evaluates the piecewise-linear tail response at each neuron's own threshold. Calibration on 1,536 training images yields losses of 0.35, 0.14, and 0.27 percentage points relative to the exact routing teachers on CIFAR-10, Fashion-MNIST, and CIFAR-100, respectively. On a single CPU thread of an Apple M3 Pro, with batch size one and 32-bit probability storage, the compiled classifier runs 2.81 times faster than exact cached routing and uses 10.3 times less memory for model arrays and explicit workspace. The optimized dense control remains faster. The results identify a deployment benefit for a fixed trained routing model.
+
+\smallskip
+{\raggedright\noindent\textbf{Keywords.} Static routing, multilayer perceptron, piecewise-linear activation, neural network compression, prefix sums, inference latency.\par}
+
+\section{Introduction}
+A fully connected hidden layer first mixes input coordinates and then applies a scalar nonlinearity. Consider an alternative architecture. A neuron assigns probabilities to the input coordinates, transforms each coordinate with the same scalar function, and sums the responses using these probabilities. The distribution is learned jointly with the function and is fixed across examples. This model can directly use properties of the distribution of values that are lost when linear averaging precedes activation.
+
+Static factorized logits appear in Synthesizer \cite{tay2021}. Sums of univariate functions are characteristic of Kolmogorov--Arnold networks \cite{liu2025}, and output-specific thresholds are considered in TruKAN \cite{bayeh2026}. In the layer studied here, a single scalar function is shared across all input coordinates of each output. This restriction allows different outputs to reuse statistics of the same input groups. The first part of this work evaluates this layer against a multilayer perceptron with fully connected layers (Dense MLP).
+
+Factorizing the logits reduces the number of trainable parameters, while row-wise softmax generally destroys the factorization of the probabilities themselves. Exact inference can materialize probabilities in a cache whose size is comparable to the matrices of a Dense MLP. A further difficulty is that each input response depends on the output neuron's parameters. Substituting a precomputed input mean into its activation loses information when inputs fall on both sides of the threshold.
+
+The second part proposes a representation with explicit routes and residual mass per group. The compiler uses a sparse correction and shared group statistics to evaluate responses at individual thresholds. Execution accuracy means agreement with the mathematical compressed layer up to arithmetic precision. Replacing the original probability matrix with its compressed representation is evaluated separately.
+
+The experiments address three questions. How does architectural performance change when nonlinearity precedes summation and when logits are factorized? How do spatial groups and exact summation of tail activations contribute to accuracy preservation? How do accuracy, representation size, and full-classifier latency change after compilation? The last question is examined both within the same routing network and against independent fully connected controls.
+
+\section{Related Work}
+Factorized Random Synthesizer constructs a static attention matrix by applying softmax to the product of learned low-rank factors \cite{tay2021}. We use the same idea to parameterize probabilities. Here the value on an edge depends on the output neuron through its scalar function. Kolmogorov--Arnold networks aggregate univariate edge functions layer by layer \cite{liu2025}. TruKAN uses truncated-power bases, including a variant with thresholds shared within each output \cite{bayeh2026}. Our layer is a restricted family of such additive transformations with nonnegative, row-normalized edge coefficients.
+
+SparQ recovers part of the contribution of unselected positions through a mean of values \cite{ribar2024}, while OpenAttention uses groupwise tail proxies \cite{yu2026}. In the static setting, route masses are known in advance. Each output's individual threshold requires retaining the sum of activations in the computation in addition to the mean input value. Established histogram and fast prefix-sum methods apply to this computation \cite{porikli2008,langrene2018}. Our contribution combines these methods with the trained layer's structure, implements the full inference pipeline, and uses ablations to isolate grouping effects and nonlinear-response effects.
+
+Reconstructing layer outputs on a small calibration set is used in pruning methods such as SparseGPT \cite{frantar2023}. In our refitting procedure, normalization and nonnegative masses follow from the probabilistic representation. Structured linear operators such as Butterfly \cite{dao2019} show that compact parameters and fast computation can also be achieved in fully connected models. Comparing with the original cache therefore evaluates compilation of a fixed network, while factorized and quantized Dense controls evaluate alternative models under the same storage budget.
+
+\section{Problem Formulation}
+Let $\{(x^{(s)},c^{(s)})\}_{s=1}^n$ be a labeled image dataset, with $x^{(s)}\in\mathbb R^{d_0}$ and $c^{(s)}\in\{1,\ldots,C\}$. Each vector is a flattened normalized image. The data are split into training, validation, and test sets. Sizes and preprocessing are given in Section~\ref{sec:data}. A network $F_\theta$ with $L$ hidden layers returns logits $z=F_\theta(x)$. Its parameters are trained by minimizing mean cross-entropy
+\begin{equation}
+ \CE(F_\theta;D)=\frac1{|D|}\sum_{(x,c)\in D}
+ \left(\log\sum_{k=1}^C e^{F_\theta(x)_k}-F_\theta(x)_c\right).
+ \label{eq:ce}
+\end{equation}
+Accuracy $\operatorname{Acc}$ is defined using $\arg\max_k z_k$. For each run, we select the earliest checkpoint attaining the highest validation accuracy among saved evaluations. The test set is used for the final measurement.
+
+Compilation is defined for an already trained network. Given route probabilities $P$ and activation parameters, the goal is to construct a representation $Q$ and inference algorithm $F_Q$ using a prescribed number of explicit routes per row and shared input groups. We compare $\operatorname{Acc}(F_Q)-\operatorname{Acc}(F_P)$, the change in \eqref{eq:ce}, bytes occupied by stored arrays and working buffers, and full CPU inference latency. Compression settings are selected on validation data. Refitting uses only training inputs and responses of the original model.
+
+\section{Static Routing Architecture}
+\label{sec:architecture}
+For a layer with $N$ inputs and $M$ outputs, define
+\begin{equation}
+ h_m(x)=\sum_{i=1}^N p_{mi}\,g(w_m x_i+b_m),
+ \qquad
+ g(u)=\tfrac12u+\tfrac32\relu{u},
+ \quad \relu{u}=\max(u,0).
+ \label{eq:layer}
+\end{equation}
+Here $w_m,b_m\in\mathbb R$ are shared across all $i$ for a given output, and $p_{mi}\ge 0$, $\sum_i p_{mi}=1$. Expression \eqref{eq:layer} equals the conditional expectation of $g(w_m x_{I_m}+b_m)$ for $I_m\sim p_{m\cdot}$. The computed vector $h$ is passed to the next layer. Substituting expectations at each layer defines a deterministic network. Sampling random routes at every layer and applying the next nonlinearity to the random vector generally yields a different expectation.
+
+In the full variant, $P$ is the row-wise softmax of a trainable logit matrix. In the compact variant,
+\begin{equation}
+ P=\operatorname{softmax}_{\mathrm{row}}(UV^\mathsf{T}/\sqrt r),
+ \qquad U\in\mathbb R^{M\times r},\quad V\in\mathbb R^{N\times r}.
+ \label{eq:factor}
+\end{equation}
+The layer has $r(N+M)+2M$ trainable parameters instead of $MN+2M$. After softmax, $P$ may have rank greater than $r$. Four hidden layers of width 160, an input of 3072 coordinates, a linear head for 10 classes, and $r=8$ yield 36\,426 parameters. A full Dense MLP of the same width has 570\,570 parameters.
+
+\paragraph{Activation placement.} The post-summation activation control uses the same $P$ and computes $g(w_m\sum_i p_{mi}x_i+b_m)$. Let $Z=w_m x_{I_m}+b_m$. Then
+\begin{equation}
+ \E g(Z)-g(\E Z)
+ =\tfrac32\left(\E\relu Z-\relu{\E Z}\right)
+ =\tfrac32\min\bigl(\E\relu Z,\E\relu{-Z}\bigr).
+ \label{eq:jensen}
+\end{equation}
+The second equality follows from $Z=\relu Z-\relu{-Z}$. The difference vanishes when all nonzero mass lies on one branch. When the distribution crosses the threshold, the difference depends on response magnitudes on both sides. We measure it below in a tail ablation with identical probabilities.
+
+\paragraph{An expressivity example.} Two uniformly weighted outputs with $w=1$ and $w=-1$, $b=0$, compute the mean of $|x_i|$ after a linear combination, since $g(t)+g(-t)=\tfrac32|t|$. Consider models of the form $u(Ax)$, where $A$ is a linear projection of rank $r<N$ and $u$ is arbitrary. On $[-1,1]^N$, their uniform approximation error for the mean absolute value is at least $(N-r)/(2N)$. Indeed, a vertex of the polytope $\ker A\cap[-1,1]^N$ has at least $N-r$ coordinates on the boundary. This point and zero have the same image under $A$, but their target values differ by at least $(N-r)/N$. This example distinguishes the two operation orders when the first linear map compresses the input. It characterizes a specific function family. General equivalence of architectural classes and optimization performance require additional conditions.
+
+\section{Classification and Comparison with Dense}
+\subsection{Data and Protocol}
+\label{sec:data}
+MNIST \cite{lecun1998} and Fashion-MNIST \cite{xiao2017} contain single-channel $28\times28$ images and ten classes. Both use 55\,000 training, 5000 validation, and 10\,000 test images. The MNIST split uses a permutation with random seed 20261110. MNIST intensities are divided by 255. Fashion-MNIST uses stratified validation and additionally normalizes intensities by the training mean and standard deviation. CIFAR-10 and CIFAR-100 \cite{cifar} contain $32\times32$ RGB images with ten and one hundred classes. They use stratified splits of 45\,000, 5000, and 10\,000 images. Each channel is normalized using training statistics. Fashion-MNIST and CIFAR validation indices use random seed 20261027. No augmentation is applied.
+
+All comparisons use hidden width 160, identical BiReLU slopes, and a linear head. Training uses AdamW \cite{loshchilov2019}, learning rate $0.003$, and batch size 512. Weight decay is zero in the full MNIST comparison. In the compact series on the other datasets, decay $0.01$ applies to hidden scalar routing weights or hidden Dense weight matrices. Biases, logit factors, and the output head are excluded from weight decay. MNIST uses two and four hidden layers, 500 epochs, and one random initialization (seed 0). Compact networks and their controls use four layers. The number of seeds and training budgets are specified for each comparison. Full models are compared at equal width. Factorized Dense uses a product of two linear matrices of the specified rank in each hidden layer.
+
+Some original compact CIFAR-10 runs were trained on NVIDIA Tesla T4, and the remainder on Apple Metal. In the final CIFAR-10 and Fashion-MNIST series, logits for metric computation were reevaluated on a single Metal device. CIFAR-100 was trained on Metal after fixing the compression configurations on CIFAR-10. Table cross-entropies refer to original logits unless temperature calibration is explicitly stated.
+
+\subsection{Full Models}
+\begin{table}[htbp]
+\centering
+\caption{Test accuracy of full models at the checkpoint with maximum validation accuracy. Depth denotes the number of hidden layers. Each row is one run with seed 0.}
+\label{tab:architecture}
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule
+Dataset & Layers & \multicolumn{2}{c}{Parameters} & \multicolumn{2}{c}{Test accuracy, \%} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+ & & Dense & Means & Dense & Means \\
+\midrule
+MNIST & 2 & 152\,970 & 153\,290 & 98.00 & 95.49 \\
+MNIST & 4 & 204\,490 & 205\,130 & 98.28 & 95.99 \\
+CIFAR-10 & 3 & 544\,810 & 545\,290 & 50.60 & 50.31 \\
+CIFAR-10 & 4 & 570\,570 & 571\,210 & 50.58 & 51.67 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Full Dense models learn a full weight matrix, while mean layers learn a full routing logit matrix. On MNIST, full Dense is more accurate at similar parameter counts (Table~\ref{tab:architecture}). On CIFAR-10, the selected checkpoints have similar test results with three hidden layers, while the four-layer mean model exceeds Dense by 1.09 percentage points (pp). Both networks in this series were extended to 2000 epochs. At epoch 2000 itself, four-layer Dense and mean models achieved 51.28\% and 51.08\% test accuracy, with cross-entropies 4.534 and 1.449, respectively. This single-seed comparison is sensitive to checkpoint selection. Some trajectories were continued on Metal with saved optimizer state after initial T4 runs.
+
+\subsection{Factorized Models}
+\begin{table}[htbp]
+\centering
+\caption{Test accuracy of factorized models. Dense rank $r$ refers to linear weights, while routing rank refers to the logits in \eqref{eq:factor}. Both BiReLU orders use the same parameter count. A dash indicates that a comparable run is unavailable.}
+\label{tab:factor}
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrrrrrrr@{}}
+\toprule
+Dataset & $r$ & Epochs & Runs & \multicolumn{2}{c}{Parameters} & \multicolumn{3}{c}{Test accuracy, \%} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+ & & & & Dense & Routing & Dense & Before sum & After sum \\
+\midrule
+CIFAR-10 & 4 & 800 & 1 & 19\,018 & 19\,658 & 36.19 & 48.17 & \textemdash \\
+CIFAR-10 & 8 & 800 & 3 & 35\,786 & 36\,426 & 44.60 & 49.12 & 48.46 \\
+CIFAR-10 & 16 & 800 & 1 & 69\,322 & 69\,962 & 49.47 & 49.67 & \textemdash \\
+CIFAR-10 & 32 & 800 & 1 & 136\,394 & 137\,034 & 51.40 & 50.84 & \textemdash \\
+CIFAR-10 & 8 & 1200 & 3 & \textemdash & 36\,426 & \textemdash & 50.58 & 49.63 \\
+Fashion-MNIST & 8 & 500 & 3 & 17\,482 & 18\,122 & 85.92 & 85.60 & 85.94 \\
+CIFAR-100 & 8 & 400 & 3 & 50\,276 & 50\,916 & 17.73 & 20.63 & 20.07 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All models in Table~\ref{tab:factor} have four hidden layers. Accuracy is averaged over the stated number of seeds, with checkpoints selected on validation within the stated budget. On CIFAR-10 at $r=8$ and 800 epochs, both BiReLU orders exceeded factorized Dense by 4.52 pp for activation before summation and 3.86 pp after summation. At 400 epochs, the pre-summation variant's advantage over Dense was 2.54 pp. Results at $r=4,16,32$ use one seed. In this series, the gap is concentrated at small ranks. The three compact models have similar accuracy on Fashion-MNIST.
+
+\paragraph{Compact model and full Dense.} A separate series compares the compact model with full Dense. At 1200 epochs on CIFAR-10, the compact model achieves 50.58\% with 36\,426 parameters, compared with 50.81\% with 570\,570 parameters. This reduces parameter count by a factor of 15.7. An exploratory paired 95\% bootstrap interval for the difference, resampling images and seeds, is $[-1.44,\,+1.08]$ pp. Its lower bound falls below the one-percentage-point noninferiority margin. On Fashion-MNIST, the full model achieves 89.01\% versus 85.60\% for the compact model, and on CIFAR-100, 21.71\% versus 20.63\%.
+
+\paragraph{BiReLU placement.} On CIFAR-10 at 1200 epochs with identical logit factorization, mean accuracy is 50.58\% before summation and 49.63\% after summation. The paired interval $[-0.23,\,+2.21]$ pp includes zero. The corresponding results are 85.60\% and 85.94\% on Fashion-MNIST, and 20.63\% and 20.07\% on CIFAR-100. The example in Section~\ref{sec:architecture} establishes an advantage in representing one particular function, while the classification effect of operation order depends on the dataset and training regime.
+
+On CIFAR-10, original test cross-entropy is 1.410 for the compact model and 4.011 for Dense. After temperature calibration on validation data \cite{guo2017}, the values are 1.399 and 1.430, respectively. On Fashion-MNIST, the calibrated full Dense achieves 0.348 versus 0.400 for the mean model. Cross-entropy depends on logit scale, while accuracy depends on class ordering.
+
+\section{Compiling a Trained Layer}
+\subsection{Explicit Routes and Residual Mass}
+Let $S_m$ contain the $K$ inputs with the largest $p_{mi}$, and let $G_1,\ldots,G_J$ be a fixed partition of input coordinates. For group $G_j$, define the discarded inputs $T_{mj}=G_j\setminus S_m$ and their mass $\tau_{mj}=\sum_{i\in T_{mj}}p_{mi}$. Set $c_{mj}=\tau_{mj}/|T_{mj}|$ if $|T_{mj}|>0$, and $c_{mj}=0$ otherwise. In $Q$, explicit probabilities are preserved and the others take value $c_{mj}$ within their group. Rows of $Q$ are normalized, and each group's probability mass matches the original. Write $f_m(t)=g(w_m t+b_m)$ and denote the group of input $i$ by $j(i)$. Then
+\begin{equation}
+ h_m^Q(x)=
+ \sum_{j=1}^J c_{mj}\sum_{i\in G_j} f_m(x_i)
+ +\sum_{i\in S_m}(p_{mi}-c_{m,j(i)}) f_m(x_i).
+ \label{eq:sparse}
+\end{equation}
+The first sum uses all coordinates in each group. The second restores explicit routes by subtracting their contribution to the shared tail. Image experiments use either one group or spatial $8\times8$ blocks within each RGB channel. The corresponding Fashion-MNIST ablation uses single-channel $7\times7$ blocks.
+
+\begin{prop}
+Suppose a group computes $\sum_i a_i(x_i)$ and all coordinates share a common admissible value range. The histogram of group values determines this sum for every input if and only if $a_i(t)-a_j(t)$ is constant in $t$ for every $i,j$.
+\end{prop}
+\begin{proof}
+Swapping values $u,v$ between positions $i,j$ preserves the histogram. Thus $a_i(u)+a_j(v)=a_i(v)+a_j(u)$. Rearranging shows that the difference of the functions is constant. Conversely, if the differences are constant, choose a common function $a$ and write $a_i=a+d_i$. The sum equals the sum of $a$ over the histogram plus $\sum_i d_i$.
+\end{proof}
+
+The shared pair $w_m,b_m$ and constant coefficient $c_{mj}$ ensure this condition for the first term of \eqref{eq:sparse}. The group's histogram is independent of the output neuron. Individual thresholds $-b_m/w_m$ only change how statistics are queried. For fixed $x$, preserving mass within each group also gives
+\begin{equation}
+ |h_m^P(x)-h_m^Q(x)|
+ \le \frac12\sum_{j=1}^J
+ \|(p_m-q_m)_{G_j}\|_1
+ \left(\max_{i\in G_j} f_m(x_i)-\min_{i\in G_j} f_m(x_i)\right).
+ \label{eq:bound}
+\end{equation}
+This bound follows by subtracting the midpoint of the response range from each term in a group. Its contribution vanishes because the probability differences sum to zero. Spatial alignment of groups with the image therefore matters under a fixed budget. Bound \eqref{eq:bound} applies to one layer and a fixed input.
+
+\subsection{Prefix Statistics and Implementation}
+For each example, we accumulate groupwise prefix counts and sums of values with respect to ordered boundaries. For nonzero $w_m$, the active region $w_m x_i+b_m>0$ lies above $-b_m/w_m$ when $w_m>0$, and below it when $w_m<0$. Let $n_+$ and $s_+$ be the count and sum in that region, and $n,s$ the count and sum in the entire group. The definition of $g$ gives
+\begin{equation}
+ \sum_{i\in G_j} f_m(x_i)
+ =\tfrac12(w_m s+b_m n)+\tfrac32(w_m s_++b_m n_+).
+ \label{eq:moments}
+\end{equation}
+When $w_m=0$, the sum equals $n g(b_m)$. A value equal to the threshold contributes zero to the active part.
+
+Neuron thresholds are fixed at compilation. For an 8-bit image, a precomputed lookup table maps each channel's 256 intensities to intervals between thresholds after normalization. For real-valued hidden activations, the initial interval is found from the 12 most significant bits of an order-preserving FP32 key. Comparisons with actual thresholds refine the interval. This refinement preserves original activation values and avoids sorting them for each example. Accumulated counts and sums give \eqref{eq:moments}, followed by the sparse correction \eqref{eq:sparse}.
+
+With $J$ groups and at most $M$ thresholds per group, first-layer statistics and output evaluation require $O(N+JM+MK)$ operations per example after constructing the lookup table. Hidden layers add refinement comparisons. Explicit coefficients and indices scale as $MK$, and group coefficients as $MJ$. With fixed block size, the number of groups grows with $N$. Actual latency depends on hardware, data types, implementation, and batch size.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+ box/.style={draw=black!55,rounded corners=2pt,align=center,minimum height=11mm,text width=32mm,font=\small},
+ edge/.style={-{Latex[length=1.7mm]},semithick},
+ node distance=8mm and 7mm]
+ \node[box] (input) {Coordinates\strut\\$x_1,\ldots,x_N$};
+ \node[box,above right=1mm and 7mm of input] (stats) {Group\\statistics};
+ \node[box,below right=1mm and 7mm of input] (routes) {Explicit route\\selection $S_m$};
+ \node[box,right=of stats] (tail) {BiReLU sum\\at threshold};
+ \node[box,right=of routes] (correction) {Sparse\\correction};
+ \node[box,below right=1mm and 7mm of tail] (output) {Sum\\$h_m^Q(x)$};
+ \draw[edge] (input) -- (stats);
+ \draw[edge] (input) -- (routes);
+ \draw[edge] (stats) -- (tail);
+ \draw[edge] (routes) -- (correction);
+ \draw[edge] (tail) -- (output);
+ \draw[edge] (correction) -- (output);
+\end{tikzpicture}
+\caption{Compressed-layer output evaluation using \eqref{eq:sparse}. Group statistics are computed once per example. Each output uses its own threshold and explicit routes.}
+\label{fig:algorithm}
+\end{figure}
+
+\subsection{Refitting Coefficients on Training Data}
+The most compact tested representation uses one uniform component per layer. Explicit routes $S_m$ are fixed by top-$K$. Define $a_m(x)=N^{-1}\sum_i f_m(x_i)$ and write the output as
+\begin{equation}
+ \widetilde h_m(x)=a_m(x)+\sum_{i\in S_m}\beta_{mi}\bigl(f_m(x_i)-a_m(x)\bigr),
+ \quad \beta_{mi}\ge 0,\quad \sum_{i\in S_m}\beta_{mi}\le 1.
+ \label{eq:fit}
+\end{equation}
+The remaining mass multiplies a uniform distribution over all inputs. Parameters $w_m,b_m$ remain fixed. Each layer minimizes mean squared error against teacher responses on 1536 training images with penalty $\lambda\|\beta_m-\beta_m^{(0)}\|_2^2$. For the feature matrix $A_m$ defined by the parenthesized terms in \eqref{eq:fit} and Gram matrix $G_m=A_m^\mathsf{T}A_m/1536$, we use $\lambda=10^{-8}+10^{-4}\operatorname{tr}(G_m)/K$. Each subsequent layer receives outputs of the already compressed preceding layers. We perform 160 accelerated projected-gradient steps. The final linear head is reconstructed by ridge regression against teacher logits on the same images. Head weights are penalized relative to their original values, with an unpenalized bias. For centered features $H$, the ridge parameter is $10^{-6}+0.01\operatorname{tr}(H^\mathsf{T}H)/d_L$.
+
+The export stores explicit-input probabilities in FP16, indices in \texttt{uint16}, and discarded-input mass, activation parameters, and the head in FP32. Normalization error from probability rounding is distinguished from executor error. CPU measurements use both FP16 and FP32 probability storage. The FP32 variant uses the same numerical values as the FP16 export after format conversion.
+
+\section{Compilation Experiments}
+\subsection{Compression and Mechanism Controls}
+The budget $K=(64,32,64,32)$ was selected on CIFAR-10 validation in the activation-based support-selection series. All methods in that series were evaluated at this budget. Transfer uses probability top-$K$ support with mass refitting. The same budget and refitting order are transferred to Fashion-MNIST and CIFAR-100. Each dataset's parameters are fitted only on its own training split. CIFAR-100 calibration uses 15 images per class and another 36 images from the remaining training set. Exact teachers use the weights and checkpoints from which the compressed models were derived. Teacher training and calibration time are excluded from inference latency.
+
+\begin{table}[htbp]
+\centering
+\caption{Compression of an already trained network. Test accuracy and cross-entropy \eqref{eq:ce} are averaged over three seeds.}
+\label{tab:compression}
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule
+Dataset & \multicolumn{2}{c}{Exact teacher} & \multicolumn{2}{c}{Compressed model} & $\Delta$, pp \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Accuracy, \% & CE & Accuracy, \% & CE & \\
+\midrule
+CIFAR-10 & 50.58 & 1.4100 & 50.23 & 1.4195 & $-0.35$ \\
+Fashion-MNIST & 85.60 & 0.4028 & 85.46 & 0.4065 & $-0.14$ \\
+CIFAR-100 & 20.63 & 3.3538 & 20.36 & 3.3678 & $-0.27$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Without layerwise coefficient refitting, the same top-$K$ and ridge-refitted head yield 49.68\% accuracy on CIFAR-10. Refitting increases it to 50.23\%. Selecting support by activation error instead of probability with the same refitting yields 50.06\%. In these experiments, mass refitting improves accuracy, while the tested support-selection change adds no gain. Exploratory paired intervals for the difference from the teacher are $[-0.75,\,+0.02]$ pp on CIFAR-10 and $[-0.31,\,+0.03]$ pp on Fashion-MNIST. They are obtained by paired resampling of seeds and shared test images. Three seeds limit their reliability. The CIFAR-100 budget was transferred without tuning on its test set. Results appear in Table~\ref{tab:compression}.
+
+\begin{table}[htbp]
+\centering
+\caption{First-layer ablations with 64 explicit routes. Random and spatial partitions have identical group counts and sizes. The activation control also holds explicit routes and group masses fixed.}
+\label{tab:mechanism}
+\small
+\begin{tabularx}{\textwidth}{@{}Ylrr@{}}
+\toprule
+Control & Metric & First variant & Second variant \\
+\midrule
+Spatial / random groups & CIFAR-10, val accuracy & 51.15\% & 49.60\% \\
+Spatial / random groups & CIFAR-10, layer MSE & 0.000226 & 0.001546 \\
+Spatial / random groups & CIFAR-100, test accuracy & 20.55\% & 19.09\% \\
+Mean BiReLU / BiReLU of mean & Fashion-MNIST, val accuracy & 85.79\% & 83.43\% \\
+Mean BiReLU / BiReLU of mean & CIFAR-100, test accuracy & 20.55\% & 20.23\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:mechanism} separates the effects of grouping and nonlinearity. In the first rows, masses are preserved across 48 groups, spatial or random within color channels. First-layer mean squared error is computed on 512 fixed CIFAR-10 validation images and averaged over neurons, images, and three seeds. Random grouping also averages over three fixed permutations. The improvement corresponds to lower approximation error in spatially aligned groups. In the final rows, only tail computation changes. Preserving responses on both sides of the threshold removes the error in \eqref{eq:jensen} for the compressed distribution, with a particularly pronounced effect on Fashion-MNIST.
+
+\subsection{Memory and Full Inference Latency}
+Implementations are compared on an Apple M3 Pro CPU using CIFAR-10, seed 0. Inputs are normalized original 8-bit images represented in FP32. The entire classifier, including the linear head, is evaluated. We use warm-up, one numerical-library thread, and the median across 11 alternating measurement rounds. Byte counts include persistent arrays and explicit workspace for a single-image batch. They exclude the external input, Python objects, and internal library allocations. Workspace for the exact cache is estimated from implementation arrays.
+
+\begin{table}[htbp]
+\centering
+\caption{Full CPU inference. Latency is per batch. For compressed variants, the format refers to storage of explicit probabilities.}
+\label{tab:systems}
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+Executor & Batch 1, $\mu$s & Batch 128, ms & Bytes at batch 1 \\
+\midrule
+Exact route cache, FP32 & 59.92 & 6.435 & $\approx$2\,288\,760 \\
+Compressed, sorted prefixes, FP32 & 24.72 & 2.730 & 209\,172 \\
+Compressed, threshold intervals, FP32 & 21.29 & 2.277 & 221\,460 \\
+Compressed, threshold intervals, FP16 & 20.95 & 2.234 & 160\,020 \\
+Dense FP32, Accelerate & 13.78 & 0.198 & 2\,283\,600 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+With explicit probabilities stored in FP32, the proposed executor is 2.81 times faster than the original model's exact cache at batch size one and uses 10.3 times fewer bytes in the counted arrays (Table~\ref{tab:systems}). For two implementations of the same compressed distribution, replacing sorting with intervals reduces latency from 24.72 to 21.29 $\mu$s at the cost of an additional table (Figure~\ref{fig:latency}). This configuration preserves the class predicted by the PyTorch compressed-layer formula on all 10\,000 test images for seed 0. The interval implementation's maximum absolute logit difference is $1.51\cdot10^{-5}$ on normalized inputs and $2.60\cdot10^{-5}$ on raw uint8 inputs. This checks numerical equivalence in evaluating $Q$.
+
+The serialized CIFAR-10 representation with FP16 probabilities occupies 137\,000 bytes per model plus 4459 bytes of external metadata. It differs from the executor's resident representation, which includes thresholds and lookup tables. Original trainable FP32 parameters occupy 145\,704 bytes. The main storage reduction in the table concerns the full probability cache created by expanding compact logits.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.097cm,y=0.64cm,font=\small]
+ \foreach \t in {0,10,20,30,40,50,60}{
+    \draw[black!16] (\t,-0.34) -- (\t,4.35);
+    \node[below] at (\t,-0.38) {\t};
+ }
+ \foreach \y/\x/\lbl/\value in {
+   4/59.92/{Exact cache FP32}/{59.92},
+   3/24.72/{Compressed FP32, sort}/{24.72},
+   2/21.29/{Compressed FP32, intervals}/{21.29},
+   1/20.95/{Compressed FP16, intervals}/{20.95},
+   0/13.78/{Dense FP32}/{13.78}}{
+   \fill[black!60] (0,\y-0.22) rectangle (\x,\y+0.22);
+   \node[anchor=east,align=right] at (-1.5,\y) {\lbl};
+   \node[anchor=west] at (\x+1,\y) {\value};
+ }
+ \node[below] at (30,-0.95) {Full inference latency, $\mu$s};
+\end{tikzpicture}
+\caption{Median latency for one CIFAR-10 image, seed 0, on an Apple M3 Pro CPU. Threshold intervals reduce time relative to sorting for the same compressed representation. Optimized Dense uses faster linear operations.}
+\label{fig:latency}
+\end{figure}
+
+\subsection{Comparison at Similar Storage Budgets}
+We separately train factorized Dense with ranks selected by INT8 weight size, 31 for CIFAR-10 and 41 for CIFAR-100. Post-training quantization uses row-wise scale factors. The control is trained for 400 epochs with three seeds. The routing teacher uses 1200 epochs on CIFAR-10 and 400 on CIFAR-100. Table~\ref{tab:budget} reports accuracy after weight decoding and representation size. This control evaluates accuracy at similar storage budgets. Latency of the low-rank INT8 control was not measured.
+
+\begin{table}[htbp]
+\centering
+\caption{Accuracy at similar representation sizes. Compressed CIFAR-10 reports binary size excluding external metadata. Other sizes are calculated from the storage format.}
+\label{tab:budget}
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+Dataset & \multicolumn{2}{c}{Compressed routing} & \multicolumn{2}{c}{Factor Dense INT8} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Bytes & Test, \% & Bytes & Test, \% \\
+\midrule
+CIFAR-10 & 137\,000 & 50.23 & 137\,248 & 50.91 \\
+CIFAR-100 & 194\,960 & 20.36 & 194\,448 & 23.17 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At similar storage size, INT8 Factor Dense is more accurate on both datasets. Refitting its head on the same 1536 images yields 50.88\% and 23.13\%. Optimized FP32 Dense in Table~\ref{tab:systems} is faster than compressed routing at both batch sizes. The observed benefit concerns execution of a particular trained model when its predictions must be preserved while reducing cache size.
+
+\section{Discussion and Limitations}
+The architectural comparison uses small classifiers on flattened images. It characterizes the aggregation order within a controlled model family. Transferring conclusions to convolutional and other spatial architectures requires separate comparisons. Three seeds limit the precision of variability estimates, and the single-seed MNIST experiments describe individual runs. CIFAR-10 and Fashion-MNIST were used during development. CIFAR-100 tests transfer of a fixed compression budget to a new dataset, but also consists of small 8-bit images.
+
+The approach can be generalized to arbitrary piecewise-linear functions through multiple threshold queries. Its cost and utility depend on the number of thresholds and on shared structure among edge functions. Dynamic routing with input-dependent weights would require computing group masses separately. An interval-error prototype provides rigorous bounds under its stated conditions, but on a CIFAR-10 validation subset at $K=96$ it certified only 0.67\% of examples despite 96.0\% empirical prediction agreement. Consequently, the measured speedup results do not use this certificate.
+
+\section{Conclusion}
+We studied a static routing layer that averages nonlinear responses with activation parameters shared per output. On CIFAR-10, its compact variant achieved accuracy close to a fully connected control with fewer trainable parameters. MNIST and Fashion-MNIST showed a gap in favor of full Dense. A formal example identifies properties of input values that nonlinearity can preserve before compressive aggregation.
+
+The proposed compiler evaluates the tail of a compressed static distribution through shared prefix statistics and individual thresholds. After calibration, accuracy losses on three datasets range from 0.14 to 0.35 pp relative to the original routing models. On CPU, the executor reduces explicit memory and latency relative to the exact cache of the same network. A practical application is deploying an already trained static layer under a cache-size constraint. Further evaluation should establish how the gain changes across processors and for layers with multiple thresholds.
+
+\paragraph{Reproducibility.}
+The experiment archive \nolinkurl{compact_routing_article/reproducibility.zip} contains implementations, protocols, checkpoints, training histories, ablations, and CPU measurements. Dataset sources are listed in the references. Supporting source materials provide a mapping between tables and metric files.
+
+\printbibliography[title={References}]
+\end{document}

@@ -9,6 +9,7 @@
 | Материал | Файлы |
 |---|---|
 | Статья | [PDF](article/article.pdf), [LaTeX](article/article.tex), [библиография](article/references.bib) |
+| Article in English | [PDF](article/article-en.pdf), [LaTeX](article/article-en.tex) |
 | Обзор литературы | [42 работы и связь с экспериментом](linkreview.md) |
 | Доклады | [O-slide](o-slide.pdf), [M-talk](m-talk.pdf), [текст выступлений](speaker-notes.md) |
 | Вычислительный эксперимент | [Код, протоколы и данные для воспроизведения](outputs/README.md) |
@@ -18,6 +19,6 @@
 Для сборки используются TeX Live, XeLaTeX, Biber, latexmk и шрифты CM Unicode.
 
 ```sh
-(cd article && latexmk -xelatex -interaction=nonstopmode -halt-on-error article.tex)
+(cd article && latexmk -xelatex -interaction=nonstopmode -halt-on-error article.tex article-en.tex)
 latexmk -xelatex -interaction=nonstopmode -halt-on-error o-slide.tex m-talk.tex
 ```
