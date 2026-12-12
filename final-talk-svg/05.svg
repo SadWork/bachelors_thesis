@@ -3,76 +3,117 @@
   <g id="background">
     <rect width="1600" height="900" fill="#FAF9F4" />
   </g>
-  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Как сжать маршруты одного патча</text>
-  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">Пример для одного нейрона. Из девяти вероятностей сохраняем две наибольшие.</text>
-  <g id="initial-mosaic">
-    <path fill="#141414" d="M110 238h116v106H110Z" />
-    <path fill="#282828" d="M228 238h116v106H228Z" />
-    <path fill="#FF612B" d="M346 238h116v106H346Z" />
-    <path fill="#505050" d="M110 346h116v106H110Z" />
-    <path fill="#646464" d="M228 346h116v106H228Z" />
-    <path fill="#828282" d="M346 346h116v106H346Z" />
-    <path fill="#a0a0a0" d="M110 454h116v106H110Z" />
-    <path fill="#FF612B" d="M228 454h116v106H228Z" />
-    <path fill="#e6e6e6" d="M346 454h116v106H346Z" />
+  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Как сжать маршруты внутри патча</text>
+  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start" letter-spacing="0">Разобьём изображение на четыре патча 3 × 3. Рассмотрим верхний левый патч.</text>
+  <g id="image-6x6">
+    <rect x="72" y="263" width="50" height="50" fill="#141414"/>
+    <rect x="123" y="263" width="50" height="50" fill="#282828"/>
+    <rect x="174" y="263" width="50" height="50" fill="#464646"/>
+    <rect x="225" y="263" width="50" height="50" fill="#585858"/>
+    <rect x="276" y="263" width="50" height="50" fill="#6a6a6a"/>
+    <rect x="327" y="263" width="50" height="50" fill="#878787"/>
+    <rect x="72" y="314" width="50" height="50" fill="#505050"/>
+    <rect x="123" y="314" width="50" height="50" fill="#646464"/>
+    <rect x="174" y="314" width="50" height="50" fill="#828282"/>
+    <rect x="225" y="314" width="50" height="50" fill="#949494"/>
+    <rect x="276" y="314" width="50" height="50" fill="#aeaeae"/>
+    <rect x="327" y="314" width="50" height="50" fill="#bbbbbb"/>
+    <rect x="72" y="365" width="50" height="50" fill="#a0a0a0"/>
+    <rect x="123" y="365" width="50" height="50" fill="#dcdcdc"/>
+    <rect x="174" y="365" width="50" height="50" fill="#e6e6e6"/>
+    <rect x="225" y="365" width="50" height="50" fill="#dddddd"/>
+    <rect x="276" y="365" width="50" height="50" fill="#cacaca"/>
+    <rect x="327" y="365" width="50" height="50" fill="#a5a5a5"/>
+    <rect x="72" y="416" width="50" height="50" fill="#b0b0b0"/>
+    <rect x="123" y="416" width="50" height="50" fill="#e0e0e0"/>
+    <rect x="174" y="416" width="50" height="50" fill="#f2f2f2"/>
+    <rect x="225" y="416" width="50" height="50" fill="#e0e0e0"/>
+    <rect x="276" y="416" width="50" height="50" fill="#a8a8a8"/>
+    <rect x="327" y="416" width="50" height="50" fill="#717171"/>
+    <rect x="72" y="467" width="50" height="50" fill="#838383"/>
+    <rect x="123" y="467" width="50" height="50" fill="#afafaf"/>
+    <rect x="174" y="467" width="50" height="50" fill="#c3c3c3"/>
+    <rect x="225" y="467" width="50" height="50" fill="#a6a6a6"/>
+    <rect x="276" y="467" width="50" height="50" fill="#646464"/>
+    <rect x="327" y="467" width="50" height="50" fill="#414141"/>
+    <rect x="72" y="518" width="50" height="50" fill="#555555"/>
+    <rect x="123" y="518" width="50" height="50" fill="#7b7b7b"/>
+    <rect x="174" y="518" width="50" height="50" fill="#808080"/>
+    <rect x="225" y="518" width="50" height="50" fill="#646464"/>
+    <rect x="276" y="518" width="50" height="50" fill="#414141"/>
+    <rect x="327" y="518" width="50" height="50" fill="#292929"/>
+    <path d="M225 263V568 M72 416H377" stroke="#FAF9F4" stroke-width="8" fill="none"/>
+    <rect x="72" y="263" width="151" height="151" stroke="#164AF0" stroke-width="7" fill="none"/>
   </g>
-  <text x="168" y="303" font-size="33" font-weight="700" fill="white" text-anchor="middle">20</text>
-  <text x="286" y="303" font-size="33" font-weight="700" fill="white" text-anchor="middle">40</text>
-  <text x="404" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">70</text>
-  <text x="168" y="411" font-size="33" font-weight="700" fill="white" text-anchor="middle">80</text>
-  <text x="286" y="411" font-size="33" font-weight="700" fill="white" text-anchor="middle">100</text>
-  <text x="404" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">130</text>
-  <text x="168" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">160</text>
-  <text x="286" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">220</text>
-  <text x="404" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">230</text>
-  <text x="286" y="620" font-size="32" font-weight="700" fill="#0D172C" text-anchor="middle">Пиксели патча 3 × 3</text>
+  <g id="zoom" fill="none" stroke="#164AF0" stroke-width="2.5" stroke-dasharray="8 7"><path d="M226 263H454 M226 417L454 568"/></g>
+  <g id="patch-3x3">
+    <rect x="455" y="263" width="100" height="100" fill="#141414"/>
+  <text x="505" y="325" font-size="34" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">20</text>
+    <rect x="557" y="263" width="100" height="100" fill="#282828"/>
+  <text x="607" y="325" font-size="34" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">40</text>
+    <rect x="659" y="263" width="100" height="100" fill="#FF612B"/>
+  <text x="709" y="325" font-size="34" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">70</text>
+    <rect x="455" y="365" width="100" height="100" fill="#505050"/>
+  <text x="505" y="427" font-size="34" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">80</text>
+    <rect x="557" y="365" width="100" height="100" fill="#646464"/>
+  <text x="607" y="427" font-size="34" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">100</text>
+    <rect x="659" y="365" width="100" height="100" fill="#828282"/>
+  <text x="709" y="427" font-size="34" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">130</text>
+    <rect x="455" y="467" width="100" height="100" fill="#a0a0a0"/>
+  <text x="505" y="529" font-size="34" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">160</text>
+    <rect x="557" y="467" width="100" height="100" fill="#FF612B"/>
+  <text x="607" y="529" font-size="34" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">220</text>
+    <rect x="659" y="467" width="100" height="100" fill="#e6e6e6"/>
+  <text x="709" y="529" font-size="34" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">230</text>
+  </g>
   <g id="expanded-mosaic">
-    <path fill="#DCE7FF" d="M623 238h116v106H623Z" />
-    <path fill="#AEC6FF" d="M741 238h116v106H741Z" />
-    <path fill="#FF612B" d="M859 238h116v106H859Z" />
-    <path fill="#CADAFF" d="M623 346h116v106H623Z" />
-    <path fill="#7297FF" d="M741 346h116v106H741Z" />
-    <path fill="#E6EEFF" d="M859 346h116v106H859Z" />
-    <path fill="#8DAEFF" d="M623 454h116v106H623Z" />
-    <path fill="#FF612B" d="M741 454h116v106H741Z" />
-    <path fill="#456FDF" d="M859 454h116v106H859Z" />
+    <rect x="848" y="263" width="100" height="100" fill="#DCE7FF"/>
+  <text x="898" y="325" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,04</text>
+    <rect x="950" y="263" width="100" height="100" fill="#AEC6FF"/>
+  <text x="1000" y="325" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,07</text>
+    <rect x="1052" y="263" width="100" height="100" fill="#FF612B"/>
+  <text x="1102" y="325" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,28</text>
+    <rect x="848" y="365" width="100" height="100" fill="#CADAFF"/>
+  <text x="898" y="427" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,05</text>
+    <rect x="950" y="365" width="100" height="100" fill="#7297FF"/>
+  <text x="1000" y="427" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,10</text>
+    <rect x="1052" y="365" width="100" height="100" fill="#E6EEFF"/>
+  <text x="1102" y="427" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,03</text>
+    <rect x="848" y="467" width="100" height="100" fill="#8DAEFF"/>
+  <text x="898" y="529" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,09</text>
+    <rect x="950" y="467" width="100" height="100" fill="#FF612B"/>
+  <text x="1000" y="529" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,22</text>
+    <rect x="1052" y="467" width="100" height="100" fill="#456FDF"/>
+  <text x="1102" y="529" font-size="33" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0">0,12</text>
   </g>
-  <text x="681" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,04</text>
-  <text x="799" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,07</text>
-  <text x="917" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,28</text>
-  <text x="681" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,05</text>
-  <text x="799" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,10</text>
-  <text x="917" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,03</text>
-  <text x="681" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,09</text>
-  <text x="799" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,22</text>
-  <text x="917" y="519" font-size="33" font-weight="700" fill="white" text-anchor="middle">0,12</text>
-  <text x="799" y="620" font-size="32" font-weight="700" fill="#0D172C" text-anchor="middle">Вероятности P</text>
   <g id="corrected-mosaic">
-    <path fill="#C5D8FF" d="M1136 238h116v106H1136Z" />
-    <path fill="#C5D8FF" d="M1254 238h116v106H1254Z" />
-    <path fill="#FF612B" d="M1372 238h116v106H1372Z" />
-    <path fill="#C5D8FF" d="M1136 346h116v106H1136Z" />
-    <path fill="#C5D8FF" d="M1254 346h116v106H1254Z" />
-    <path fill="#C5D8FF" d="M1372 346h116v106H1372Z" />
-    <path fill="#C5D8FF" d="M1136 454h116v106H1136Z" />
-    <path fill="#FF612B" d="M1254 454h116v106H1254Z" />
-    <path fill="#C5D8FF" d="M1372 454h116v106H1372Z" />
+    <rect x="1220" y="263" width="100" height="100" fill="#C5D8FF"/>
+  <text x="1270" y="325" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">c</text>
+    <rect x="1322" y="263" width="100" height="100" fill="#C5D8FF"/>
+  <text x="1372" y="325" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">c</text>
+    <rect x="1424" y="263" width="100" height="100" fill="#FF612B"/>
+  <text x="1474" y="325" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,28</text>
+    <rect x="1220" y="365" width="100" height="100" fill="#C5D8FF"/>
+  <text x="1270" y="427" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">c</text>
+    <rect x="1322" y="365" width="100" height="100" fill="#C5D8FF"/>
+  <text x="1372" y="427" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">c</text>
+    <rect x="1424" y="365" width="100" height="100" fill="#C5D8FF"/>
+  <text x="1474" y="427" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">c</text>
+    <rect x="1220" y="467" width="100" height="100" fill="#C5D8FF"/>
+  <text x="1270" y="529" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">c</text>
+    <rect x="1322" y="467" width="100" height="100" fill="#FF612B"/>
+  <text x="1372" y="529" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">0,22</text>
+    <rect x="1424" y="467" width="100" height="100" fill="#C5D8FF"/>
+  <text x="1474" y="529" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">c</text>
   </g>
-  <text x="1194" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
-  <text x="1312" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
-  <text x="1430" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,28</text>
-  <text x="1194" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
-  <text x="1312" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
-  <text x="1430" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
-  <text x="1194" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
-  <text x="1312" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,22</text>
-  <text x="1430" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
-  <text x="1312" y="620" font-size="32" font-weight="700" fill="#0D172C" text-anchor="middle">После сжатия Q</text>
-  <path id="right-arrow" d="M0 234H36V224L57 243 36 263V252H0Z" transform="translate(1010 100) scale(1.23)" fill="#164AF0" />
-  <text x="72" y="716" font-size="49" font-weight="700" fill="#0D172C" text-anchor="start">0,28 и 0,22</text>
-  <text x="72" y="769" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">Храним отдельно.</text>
-  <text x="685" y="716" font-size="49" font-weight="700" fill="#164AF0" text-anchor="start">c = 0,50 / 7 ≈ 0,0714</text>
-  <text x="685" y="769" font-size="29" font-weight="400" fill="#0D172C" text-anchor="start">Остаточную массу делим поровну между семью входами.</text>
-  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Оранжевым выделены два явных маршрута. При сжатии меняются только вероятности.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">5 / 15</text>
+  <path id="compression" d="M1166 410H1191V397L1211 416L1191 435V422H1166Z" fill="#164AF0"/>
+  <text x="225" y="625" font-size="31" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">Изображение 6 × 6</text>
+  <text x="607" y="625" font-size="31" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">Пиксели патча</text>
+  <text x="1000" y="625" font-size="31" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">Вероятности P</text>
+  <text x="1372" y="625" font-size="31" font-weight="700" fill="#0D172C" text-anchor="middle" letter-spacing="0">После сжатия Q</text>
+  <text x="72" y="727" font-size="47" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="0">0,28 и 0,22</text>
+  <text x="72" y="780" font-size="29" font-weight="400" fill="#0D172C" text-anchor="start" letter-spacing="0">Две наибольшие вероятности храним отдельно.</text>
+  <text x="848" y="727" font-size="47" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="0">c = 0,50 / 7 ≈ 0,0714</text>
+  <text x="848" y="780" font-size="29" font-weight="400" fill="#0D172C" text-anchor="start" letter-spacing="0">Остаток делим поровну между семью входами.</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end" letter-spacing="0">5 / 15</text>
 </svg>
