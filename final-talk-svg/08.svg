@@ -1,67 +1,46 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
-  <rect width="1600" height="900" fill="#FAF9F4"/>
-  <text x="70" y="113" font-size="66" font-weight="700" letter-spacing="-2">Как задаём малый ранг</text>
-  <text x="72" y="176" font-size="31" fill="#465673">Обучаем две матрицы с общей размерностью r. Ранг их произведения не превышает r.</text>
-  <g id="factorization" text-anchor="middle">
-    <g fill="#164AF0">
-      <rect x="107" y="247" width="58" height="157"/>
-      <rect x="275" y="297" width="224" height="57"/>
-    </g>
-    <g stroke="#FAF9F4" stroke-width="2">
-      <path d="M136 247V404 M107 286H165 M107 325H165 M107 364H165 M275 325H499 M320 297V354 M365 297V354 M410 297V354 M455 297V354"/>
-    </g>
-    <g font-size="49" font-weight="700">
-      <text x="218" y="342">×</text>
-      <text x="551" y="342">=</text>
-    </g>
-    <rect x="607" y="247" width="224" height="157" fill="#D5E0FF"/>
-    <path d="M607 286H831 M607 325H831 M607 364H831 M652 247V404 M697 247V404 M742 247V404 M787 247V404" fill="none" stroke="#FAF9F4" stroke-width="3"/>
-    <g font-size="32" font-weight="700">
-      <text x="136" y="457">U</text>
-      <text x="387" y="457">Vᵀ</text>
-      <text x="719" y="457">UVᵀ</text>
-    </g>
-    <g font-size="27" fill="#465673">
-      <text x="136" y="497">M × r</text>
-      <text x="387" y="497">r × N</text>
-      <text x="719" y="497">M × N</text>
-    </g>
+  <g id="background">
+    <rect width="1600" height="900" fill="#FAF9F4" />
   </g>
-  <g id="models">
-    <g font-size="33" font-weight="700" fill="#164AF0">
-      <text x="917" y="264">Factor Dense</text>
-      <text x="917" y="384">Модель средних</text>
-    </g>
-    <g font-size="32">
-      <text x="917" y="315">Матрица весов W = UVᵀ</text>
-      <text x="917" y="435">Логиты L = UVᵀ / √r</text>
-      <text x="917" y="484">Вероятности P = softmax(L) по строкам</text>
-    </g>
+  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Как вычислить сумму BiReLU по порогу</text>
+  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">Пример для w = 1 и b = −90. Всего 9 пикселей с суммой 1050, выше порога 5 пикселей с суммой 840.</text>
+  <g id="timeline-dots" fill="#164AF0">
+    <circle cx="231.0" cy="326" r="10.04" />
+    <circle cx="347.0" cy="326" r="11.08" />
+    <circle cx="521.0" cy="326" r="12.64" />
+    <circle cx="579.0" cy="326" r="13.16" />
+    <circle cx="695.0" cy="326" r="14.2" />
+    <circle cx="869.0" cy="326" r="15.76" />
+    <circle cx="1043.0" cy="326" r="17.32" />
+    <circle cx="1391.0" cy="326" r="20.439999999999998" />
+    <circle cx="1449.0" cy="326" r="20.96" />
   </g>
-  <path d="M72 546H1528" stroke="#BEC6D4" stroke-width="2"/>
-  <g id="rank-example">
-    <g font-size="31" text-anchor="middle" font-weight="700">
-      <text x="197" y="611">L, ранг 1</text>
-      <text x="694" y="611" fill="#164AF0">P, ранг 2</text>
-    </g>
-    <path d="M106 641H91V770H106 M292 641H307V770H292 M580 641H565V770H580 M806 641H821V770H806" stroke="#0D172C" fill="none" stroke-width="4"/>
-    <g font-size="34" text-anchor="middle">
-      <text x="142" y="688">0</text><text x="242" y="688">ln 3</text>
-      <text x="142" y="747">0</text><text x="242" y="747">−ln 3</text>
-      <g fill="#164AF0" font-weight="700">
-        <text x="635" y="688">0,25</text><text x="752" y="688">0,75</text>
-        <text x="635" y="747">0,75</text><text x="752" y="747">0,25</text>
-      </g>
-    </g>
-    <text x="437" y="689" font-size="28" font-weight="700" text-anchor="middle">softmax</text>
-    <path d="M355 714H491V703L515 717L491 731V720H355Z" fill="#FF612B"/>
-    <g font-weight="700" font-size="35">
-      <text x="917" y="644">После softmax матрица P</text>
-      <text x="917" y="691">может иметь полный ранг</text>
-    </g>
-    <text x="917" y="754" font-size="29" fill="#465673">В примере её строки линейно независимы.</text>
+  <text x="231.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">20</text>
+  <text x="347.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">40</text>
+  <text x="521.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">70</text>
+  <text x="579.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">80</text>
+  <text x="695.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">100</text>
+  <text x="869.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">130</text>
+  <text x="1043.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">160</text>
+  <text x="1391.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">220</text>
+  <text x="1449.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">230</text>
+  <g id="timeline-axis" fill="#0e172d">
+    <path d="M96 366H1500V357L1524 368L1500 379V370H96Z" />
   </g>
-  <text x="72" y="846" font-size="23" fill="#465673">Для N входов и M выходов в двух факторах r(N + M) параметров. В полной матрице их MN.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">8 / 12</text>
+  <g id="vertical-markers" fill="#FF612B">
+    <path d="M634.0 253h6v146h-6Z" />
+    <path d="M1098.0 253h6v146h-6Z" />
+  </g>
+  <text x="637.0" y="235" font-size="29" font-weight="700" fill="#BA3D14" text-anchor="middle">90</text>
+  <text x="1101.0" y="235" font-size="29" font-weight="700" fill="#BA3D14" text-anchor="middle">170</text>
+  <text x="354" y="450" font-size="28" font-weight="700" fill="#164AF0" text-anchor="middle">4 пикселя, сумма 210</text>
+  <text x="869" y="450" font-size="28" font-weight="700" fill="#164AF0" text-anchor="middle">3 пикселя, сумма 390</text>
+  <text x="1310" y="450" font-size="28" font-weight="700" fill="#164AF0" text-anchor="middle">2 пикселя, сумма 450</text>
+  <text x="72" y="526" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">n и s учитывают весь патч. Индекс «+» обозначает пиксели, для которых wx + b &gt; 0.</text>
+  <text x="72" y="639" font-family="Times New Roman, serif" font-size="53"><tspan dy="0" font-size="53">∑</tspan><tspan dy="12" font-size="33">i</tspan><tspan dy="-12" font-size="53" dx="13">g(w x</tspan><tspan dy="12" font-size="33">i</tspan><tspan dy="-12" font-size="53" dx="13">+ b) = 0,5(ws + bn) + 1,5(ws</tspan><tspan dy="12" font-size="33">+</tspan><tspan dy="-12" font-size="53" dx="13">+ bn</tspan><tspan dy="12" font-size="33">+</tspan><tspan dy="-12" font-size="53">)</tspan></text>
+  <text x="72" y="708" font-size="39" font-weight="700" fill="#164AF0" text-anchor="start">S = 0,5 × (1050 − 90 × 9) + 1,5 × (840 − 90 × 5) = 705</text>
+  <text x="72" y="777" font-size="29" font-weight="400" fill="#0D172C" text-anchor="start">Умножаем S на c и добавляем поправку (p − c) × BiReLU(wx + b) для каждого явного маршрута.</text>
+  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Формула точна для сжатых вероятностей Q с учётом округления. Замену P на Q оцениваем отдельно.</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">8 / 15</text>
 </svg>

@@ -38,5 +38,5 @@
   <text x="72" y="764" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">Компилятор вычисляет сумму BiReLU для разных порогов нейронов</text>
   <text x="72" y="804" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">по одним и тем же счётчикам и суммам входных значений.</text>
   <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start" />
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">3 / 12</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">3 / 15</text>
 </svg>

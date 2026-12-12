@@ -74,5 +74,5 @@
   <text x="685" y="716" font-size="49" font-weight="700" fill="#164AF0" text-anchor="start">c = 0,50 / 7 ≈ 0,0714</text>
   <text x="685" y="769" font-size="29" font-weight="400" fill="#0D172C" text-anchor="start">Остаточную массу делим поровну между семью входами.</text>
   <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Оранжевым выделены два явных маршрута. При сжатии меняются только вероятности.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">5 / 12</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">5 / 15</text>
 </svg>

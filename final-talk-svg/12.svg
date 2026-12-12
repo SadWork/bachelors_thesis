@@ -3,34 +3,38 @@
   <g id="background">
     <rect width="1600" height="900" fill="#FAF9F4" />
   </g>
-  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Что даёт компиляция обученной сети</text>
-  <text x="72" y="182" font-size="32" font-weight="400" fill="#465673" text-anchor="start">CIFAR-10, сравнение с точным кешем той же сети</text>
-  <text x="70" y="320" font-size="78" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">2,81×</text>
-  <text x="503" y="308" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">ускорение вывода</text>
-  <text x="70" y="462" font-size="78" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">10,3×</text>
-  <text x="503" y="450" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">сокращение памяти</text>
-  <text x="70" y="604" font-size="78" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">−0,35 п.п.</text>
-  <text x="503" y="592" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">изменение точности</text>
-  <g id="answer-branches" fill="none" stroke-width="4" transform="translate(358 -238) scale(1.16)">
-    <path stroke="#164AF0" d="M562 409C666 404 715 456 771 508 805 540 833 552 861 553" />
-    <path stroke="#FF612B" d="M562 468C666 463 715 515 771 536 805 550 833 556 861 556" />
-    <path stroke="#164AF0" d="M562 525C666 521 715 552 771 560 805 565 833 565 861 565" />
-    <path stroke="#FF612B" d="M562 588C666 592 715 561 771 553 805 548 833 548 861 548" />
-    <path stroke="#164AF0" d="M562 645C666 650 715 599 771 577 805 563 833 562 861 562" />
-    <path stroke="#FF612B" d="M562 703C666 708 715 656 771 604 805 572 833 570 861 570" />
+  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">При ранге 8 обе модели точнее на CIFAR</text>
+  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">Сравниваем с Factor Dense. Ранг задаём для весов Dense и логитов маршрутов.</text>
+  <g id="table-grid" fill="none" stroke="#BEC6D4" stroke-width="2">
+    <path d="M72 302H1070M72 397H1070M72 492H1070M72 587H1070" />
+    <path d="M72 302H1070" stroke="#0D172C" />
   </g>
-  <circle cx="1009.92" cy="236.43999999999994" r="18" fill="#164AF0" />
-  <circle cx="1009.92" cy="304.88" r="18" fill="#FF612B" />
-  <circle cx="1009.92" cy="371.0" r="18" fill="#164AF0" />
-  <circle cx="1009.92" cy="444.0799999999999" r="18" fill="#FF612B" />
-  <circle cx="1009.92" cy="510.19999999999993" r="18" fill="#164AF0" />
-  <circle cx="1009.92" cy="577.4799999999999" r="18" fill="#FF612B" />
-  <g id="large-answer" fill="#164AF0" transform="translate(358 -238) scale(1.16)">
-    <path d="M991 563C991 601 961 631 925 631 888 631 858 601 858 563 858 525 888 496 925 496 961 496 991 525 991 563Z" />
-  </g>
-  <text x="72" y="715" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">Dense FP32 быстрее на этом CPU. При близком объёме хранения Factor Dense INT8</text>
-  <text x="72" y="754" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">точнее на CIFAR-10 и CIFAR-100. Проверим, сохранится ли ускорение на других CPU</text>
-  <text x="72" y="793" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">и для активаций с несколькими порогами.</text>
-  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">CPU Apple M3 Pro, FP32, пакет 1, seed 0. Изменение тестовой точности по трём запускам.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">12 / 12</text>
+  <text x="72" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="start">Набор</text>
+  <text x="449" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="end">Эпох</text>
+  <text x="673" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="end">Factor Dense</text>
+  <text x="837" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="end">До суммы</text>
+  <text x="1063" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="end">После суммы</text>
+  <text x="72" y="362" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">CIFAR-10</text>
+  <text x="449" y="362" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">800</text>
+  <text x="673" y="362" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">44,60</text>
+  <text x="837" y="362" font-size="33" font-weight="700" fill="#164AF0" text-anchor="end">49,12</text>
+  <text x="1063" y="362" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">48,46</text>
+  <text x="72" y="457" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">Fashion-MNIST</text>
+  <text x="449" y="457" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">500</text>
+  <text x="673" y="457" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">85,92</text>
+  <text x="837" y="457" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">85,60</text>
+  <text x="1063" y="457" font-size="33" font-weight="700" fill="#164AF0" text-anchor="end">85,94</text>
+  <text x="72" y="552" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">CIFAR-100</text>
+  <text x="449" y="552" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">400</text>
+  <text x="673" y="552" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">17,73</text>
+  <text x="837" y="552" font-size="33" font-weight="700" fill="#164AF0" text-anchor="end">20,63</text>
+  <text x="1063" y="552" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">20,07</text>
+  <text x="1127" y="378" font-size="76" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">+4,52 п.п.</text>
+  <text x="1130" y="437" font-size="28" font-weight="700" fill="#0D172C" text-anchor="start">на CIFAR-10 у модели</text>
+  <text x="1130" y="475" font-size="28" font-weight="700" fill="#0D172C" text-anchor="start">с BiReLU до суммы</text>
+  <text x="1130" y="513" font-size="28" font-weight="700" fill="#0D172C" text-anchor="start">относительно Factor Dense</text>
+  <text x="72" y="675" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">Сравнение с полным Dense на CIFAR-10 при бюджете 1200 эпох</text>
+  <text x="72" y="735" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">Dense дал 50,81% при 570 570 параметрах, модель средних до суммы — 50,58% при 36 426.</text>
+  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Средняя точность на тесте, % по трём запускам. Четыре скрытых слоя, близкое число параметров в каждой строке.</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">12 / 15</text>
 </svg>

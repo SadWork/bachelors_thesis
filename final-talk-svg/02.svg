@@ -33,5 +33,5 @@
   <text x="1051" y="690" font-size="90" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-3">−0,35 п.п.</text>
   <text x="1051" y="743" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">изменение точности</text>
   <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">CIFAR-10. Сравнение с точным кешем. Точность по трём запускам. CPU Apple M3 Pro, FP32, пакет 1, seed 0.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">2 / 12</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">2 / 15</text>
 </svg>

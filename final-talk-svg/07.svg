@@ -1,43 +1,46 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
-  <g id="background">
-    <rect width="1600" height="900" fill="#FAF9F4" />
-  </g>
-  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Полные модели на MNIST и CIFAR-10</text>
-  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">Точность на тесте, %. В обоих вариантах по 160 нейронов в каждом скрытом слое.</text>
-  <g id="table-rules" fill="#1b1b29">
-    <path d="M72 297H958v2H72Z" fill="#0D172C" />
-    <path d="M72 391H958v2H72Z" fill="#BEC6D4" />
-    <path d="M72 485H958v2H72Z" fill="#BEC6D4" />
-    <path d="M72 579H958v2H72Z" fill="#BEC6D4" />
-    <path d="M72 673H958v2H72Z" fill="#0D172C" />
-  </g>
-  <text x="72" y="271" font-size="28" font-weight="700" fill="#465673" text-anchor="start">Набор</text>
-  <text x="495" y="271" font-size="28" font-weight="700" fill="#465673" text-anchor="end">Слоёв</text>
-  <text x="705" y="271" font-size="28" font-weight="700" fill="#465673" text-anchor="end">Dense</text>
-  <text x="949" y="271" font-size="28" font-weight="700" fill="#465673" text-anchor="end">Средние</text>
-  <text x="72" y="357" font-size="36" font-weight="700" fill="#0D172C" text-anchor="start">MNIST</text>
-  <text x="495" y="357" font-size="36" font-weight="400" fill="#0D172C" text-anchor="end">2</text>
-  <text x="705" y="357" font-size="36" font-weight="700" fill="#164AF0" text-anchor="end">98,00</text>
-  <text x="949" y="357" font-size="36" font-weight="400" fill="#0D172C" text-anchor="end">95,49</text>
-  <text x="72" y="451" font-size="36" font-weight="700" fill="#0D172C" text-anchor="start">MNIST</text>
-  <text x="495" y="451" font-size="36" font-weight="400" fill="#0D172C" text-anchor="end">4</text>
-  <text x="705" y="451" font-size="36" font-weight="700" fill="#164AF0" text-anchor="end">98,28</text>
-  <text x="949" y="451" font-size="36" font-weight="400" fill="#0D172C" text-anchor="end">95,99</text>
-  <text x="72" y="545" font-size="36" font-weight="700" fill="#0D172C" text-anchor="start">CIFAR-10</text>
-  <text x="495" y="545" font-size="36" font-weight="400" fill="#0D172C" text-anchor="end">3</text>
-  <text x="705" y="545" font-size="36" font-weight="700" fill="#164AF0" text-anchor="end">50,60</text>
-  <text x="949" y="545" font-size="36" font-weight="400" fill="#0D172C" text-anchor="end">50,31</text>
-  <text x="72" y="639" font-size="36" font-weight="700" fill="#0D172C" text-anchor="start">CIFAR-10</text>
-  <text x="495" y="639" font-size="36" font-weight="400" fill="#0D172C" text-anchor="end">4</text>
-  <text x="705" y="639" font-size="36" font-weight="400" fill="#0D172C" text-anchor="end">50,58</text>
-  <text x="949" y="639" font-size="36" font-weight="700" fill="#164AF0" text-anchor="end">51,67</text>
-  <text x="1040" y="381" font-size="80" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">+1,09 п.п.</text>
-  <text x="1043" y="445" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">у модели средних</text>
-  <text x="1043" y="488" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">на CIFAR-10 с четырьмя</text>
-  <text x="1043" y="531" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">скрытыми слоями</text>
-  <text x="1043" y="617" font-size="30" font-weight="400" fill="#465673" text-anchor="start">На MNIST точнее Dense</text>
-  <text x="1043" y="658" font-size="30" font-weight="400" fill="#465673" text-anchor="start">при обеих глубинах.</text>
-  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Один запуск, seed 0. Выбор по валидации. На MNIST обучение длилось 500 эпох, на CIFAR-10 — 2000.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">7 / 12</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect x="0" y="0" width="1600" height="900" fill="#FAF9F4"/>
+<text x="70" y="113" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" text-anchor="start" letter-spacing="-2">Как накапливаются суммы и счётчики</text>
+<text x="72" y="176" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" text-anchor="start" letter-spacing="0">Идём слева направо. К предыдущим итогам добавляем число и сумму значений из нового интервала.</text>
+<text x="72" y="259" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0">Интервал</text>
+<text x="488" y="259" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="end" letter-spacing="0">Пиксели</text>
+<text x="791" y="259" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="end" letter-spacing="0">В интервале</text>
+<text x="1518" y="259" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" text-anchor="end" letter-spacing="0">Накопленная сумма</text>
+<path d="M72 281L1527 281" stroke="#0D172C" stroke-width="2" fill="none"/>
+<text x="72" y="346" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="start" letter-spacing="0">x ≤ 90</text>
+<text x="488" y="346" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="end" letter-spacing="0">20, 40, 70, 80</text>
+<text x="791" y="346" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" text-anchor="end" letter-spacing="0">4 шт., сумма 210</text>
+<rect x="855" y="313" width="91.35" height="43" fill="#164AF0"/>
+<text x="900.675" y="344" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">210</text>
+<text x="1524" y="346" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="end" letter-spacing="0">210  (4 шт.)</text>
+<path d="M72 389L1527 389" stroke="#BEC6D4" stroke-width="2" fill="none"/>
+<text x="72" y="454" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="start" letter-spacing="0">90 &lt; x ≤ 170</text>
+<text x="488" y="454" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="end" letter-spacing="0">100, 130, 160</text>
+<text x="791" y="454" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" text-anchor="end" letter-spacing="0">3 шт., сумма 390</text>
+<rect x="855" y="421" width="91.35" height="43" fill="#B6CAFF"/>
+<text x="900.675" y="452" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">210</text>
+<rect x="949.35" y="421" width="169.65" height="43" fill="#164AF0"/>
+<text x="1034.175" y="452" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">390</text>
+<text x="1524" y="454" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="end" letter-spacing="0">600  (7 шт.)</text>
+<path d="M72 497L1527 497" stroke="#BEC6D4" stroke-width="2" fill="none"/>
+<text x="72" y="562" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="start" letter-spacing="0">x &gt; 170</text>
+<text x="488" y="562" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="end" letter-spacing="0">220, 230</text>
+<text x="791" y="562" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="400" text-anchor="end" letter-spacing="0">2 шт., сумма 450</text>
+<rect x="855" y="529" width="91.35" height="43" fill="#B6CAFF"/>
+<text x="900.675" y="560" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">210</text>
+<rect x="949.35" y="529" width="169.65" height="43" fill="#B6CAFF"/>
+<text x="1034.175" y="560" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">390</text>
+<rect x="1122.0" y="529" width="195.75" height="43" fill="#164AF0"/>
+<text x="1219.875" y="560" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">450</text>
+<text x="1524" y="562" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" text-anchor="end" letter-spacing="0">1050  (9 шт.)</text>
+<path d="M72 605L1527 605" stroke="#BEC6D4" stroke-width="2" fill="none"/>
+<text x="72" y="674" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">Для w &gt; 0 вычитаем накопленные значения из итогов по патчу</text>
+<text x="72" y="752" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" text-anchor="start" letter-spacing="0">x &gt; 90</text>
+<text x="236" y="752" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="start" letter-spacing="0">9 − 4 = 5 шт.</text>
+<text x="466" y="752" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="start" letter-spacing="0">1050 − 210 = 840</text>
+<text x="830" y="752" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="700" text-anchor="start" letter-spacing="0">x &gt; 170</text>
+<text x="994" y="752" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="start" letter-spacing="0">9 − 7 = 2 шт.</text>
+<text x="1224" y="752" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" text-anchor="start" letter-spacing="0">1050 − 600 = 450</text>
+<text x="72" y="846" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0">Все нейроны используют одну таблицу. Для каждого порога достаточно прочитать одну пару чисел.</text>
+<text x="1527" y="846" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" letter-spacing="0">7 / 15</text>
 </svg>

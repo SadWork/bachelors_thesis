@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
+  <g id="background">
+    <rect width="1600" height="900" fill="#FAF9F4" />
+  </g>
+  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">При сжатии потеряли до 0,35 п.п. точности</text>
+  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">Сравнение с исходной маршрутизирующей сетью. Точность на тесте в среднем по трём запускам.</text>
+  <text x="72" y="270" font-size="28" font-weight="700" fill="#465673" text-anchor="start">Набор</text>
+  <text x="580" y="270" font-size="28" font-weight="700" fill="#465673" text-anchor="end">Точный кеш</text>
+  <text x="825" y="270" font-size="28" font-weight="700" fill="#465673" text-anchor="end">После сжатия</text>
+  <text x="1518" y="270" font-size="28" font-weight="700" fill="#465673" text-anchor="end">Изменение, п.п.</text>
+  <rect x="72" y="294" width="1450" height="2" fill="#0D172C" />
+  <g id="chart-bars" fill="#194bf1">
+    <rect x="1098" y="329" width="420" height="37" rx="0" fill="#164AF0" />
+    <rect x="1350" y="428" width="168" height="37" rx="0" fill="#164AF0" />
+    <rect x="1194" y="527" width="324" height="37" rx="0" fill="#164AF0" />
+  </g>
+  <text x="72" y="358" font-size="35" font-weight="700" fill="#0D172C" text-anchor="start">CIFAR-10</text>
+  <text x="580" y="358" font-size="35" font-weight="400" fill="#0D172C" text-anchor="end">50,58%</text>
+  <text x="825" y="358" font-size="35" font-weight="400" fill="#0D172C" text-anchor="end">50,23%</text>
+  <text x="1077" y="358" font-size="33" font-weight="700" fill="#164AF0" text-anchor="end">−0,35</text>
+  <text x="72" y="457" font-size="35" font-weight="700" fill="#0D172C" text-anchor="start">Fashion-MNIST</text>
+  <text x="580" y="457" font-size="35" font-weight="400" fill="#0D172C" text-anchor="end">85,60%</text>
+  <text x="825" y="457" font-size="35" font-weight="400" fill="#0D172C" text-anchor="end">85,46%</text>
+  <text x="1329" y="457" font-size="33" font-weight="700" fill="#164AF0" text-anchor="end">−0,14</text>
+  <text x="72" y="556" font-size="35" font-weight="700" fill="#0D172C" text-anchor="start">CIFAR-100</text>
+  <text x="580" y="556" font-size="35" font-weight="400" fill="#0D172C" text-anchor="end">20,63%</text>
+  <text x="825" y="556" font-size="35" font-weight="400" fill="#0D172C" text-anchor="end">20,36%</text>
+  <text x="1173" y="556" font-size="33" font-weight="700" fill="#164AF0" text-anchor="end">−0,27</text>
+  <rect x="1517" y="309" width="3" height="277" fill="#0D172C" />
+  <text x="72" y="671" font-size="35" font-weight="700" fill="#0D172C" text-anchor="start">Что меняет нелинейность на Fashion-MNIST</text>
+  <text x="72" y="727" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">При одинаковых маршрутах и массах хвоста среднее откликов BiReLU дало 85,79%</text>
+  <text x="72" y="768" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">на валидации. Если применить BiReLU к среднему входу, точность составит 83,43%.</text>
+  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">K = (64, 32, 64, 32) выбрали на CIFAR-10. Для подгонки использовали 1536 обучающих изображений каждого набора.</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">13 / 15</text>
+</svg>

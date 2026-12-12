@@ -1,38 +1,67 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
-  <g id="background">
-    <rect width="1600" height="900" fill="#FAF9F4" />
+  <rect width="1600" height="900" fill="#FAF9F4"/>
+  <text x="70" y="113" font-size="66" font-weight="700" letter-spacing="-2">Как задаём малый ранг</text>
+  <text x="72" y="176" font-size="31" fill="#465673">Обучаем две матрицы с общей размерностью r. Ранг их произведения не превышает r.</text>
+  <g id="factorization" text-anchor="middle">
+    <g fill="#164AF0">
+      <rect x="107" y="247" width="58" height="157"/>
+      <rect x="275" y="297" width="224" height="57"/>
+    </g>
+    <g stroke="#FAF9F4" stroke-width="2">
+      <path d="M136 247V404 M107 286H165 M107 325H165 M107 364H165 M275 325H499 M320 297V354 M365 297V354 M410 297V354 M455 297V354"/>
+    </g>
+    <g font-size="49" font-weight="700">
+      <text x="218" y="342">×</text>
+      <text x="551" y="342">=</text>
+    </g>
+    <rect x="607" y="247" width="224" height="157" fill="#D5E0FF"/>
+    <path d="M607 286H831 M607 325H831 M607 364H831 M652 247V404 M697 247V404 M742 247V404 M787 247V404" fill="none" stroke="#FAF9F4" stroke-width="3"/>
+    <g font-size="32" font-weight="700">
+      <text x="136" y="457">U</text>
+      <text x="387" y="457">Vᵀ</text>
+      <text x="719" y="457">UVᵀ</text>
+    </g>
+    <g font-size="27" fill="#465673">
+      <text x="136" y="497">M × r</text>
+      <text x="387" y="497">r × N</text>
+      <text x="719" y="497">M × N</text>
+    </g>
   </g>
-  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Задержка вывода на CPU</text>
-  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">CIFAR-10, Apple M3 Pro, один поток, FP32, seed 0. Медиана времени полного прохода за пакет.</text>
-  <text x="72" y="273" font-size="26" font-weight="700" fill="#465673" text-anchor="start">Метод</text>
-  <text x="432" y="273" font-size="26" font-weight="700" fill="#465673" text-anchor="start">1 изображение, мкс</text>
-  <text x="1227" y="273" font-size="26" font-weight="700" fill="#465673" text-anchor="end">128 изображений, мс</text>
-  <text x="1525" y="273" font-size="26" font-weight="700" fill="#465673" text-anchor="end">Память, байт</text>
-  <g id="chart-bars">
-    <path fill="#164AF0" d="M433 331h450.6v40H433ZM433 424h185.89v40H433ZM433 610h103.63v40H433Z" />
-    <path fill="#FF612B" d="M433 517h160.1v40H433Z" />
+  <g id="models">
+    <g font-size="33" font-weight="700" fill="#164AF0">
+      <text x="917" y="264">Factor Dense</text>
+      <text x="917" y="384">Модель средних</text>
+    </g>
+    <g font-size="32">
+      <text x="917" y="315">Матрица весов W = UVᵀ</text>
+      <text x="917" y="435">Логиты L = UVᵀ / √r</text>
+      <text x="917" y="484">Вероятности P = softmax(L) по строкам</text>
+    </g>
   </g>
-  <g id="chart-axis">
-    <path fill="#0c142a" d="M430 301h3v370h-3Z" />
+  <path d="M72 546H1528" stroke="#BEC6D4" stroke-width="2"/>
+  <g id="rank-example">
+    <g font-size="31" text-anchor="middle" font-weight="700">
+      <text x="197" y="611">L, ранг 1</text>
+      <text x="694" y="611" fill="#164AF0">P, ранг 2</text>
+    </g>
+    <path d="M106 641H91V770H106 M292 641H307V770H292 M580 641H565V770H580 M806 641H821V770H806" stroke="#0D172C" fill="none" stroke-width="4"/>
+    <g font-size="34" text-anchor="middle">
+      <text x="142" y="688">0</text><text x="242" y="688">ln 3</text>
+      <text x="142" y="747">0</text><text x="242" y="747">−ln 3</text>
+      <g fill="#164AF0" font-weight="700">
+        <text x="635" y="688">0,25</text><text x="752" y="688">0,75</text>
+        <text x="635" y="747">0,75</text><text x="752" y="747">0,25</text>
+      </g>
+    </g>
+    <text x="437" y="689" font-size="28" font-weight="700" text-anchor="middle">softmax</text>
+    <path d="M355 714H491V703L515 717L491 731V720H355Z" fill="#FF612B"/>
+    <g font-weight="700" font-size="35">
+      <text x="917" y="644">После softmax матрица P</text>
+      <text x="917" y="691">может иметь полный ранг</text>
+    </g>
+    <text x="917" y="754" font-size="29" fill="#465673">В примере её строки линейно независимы.</text>
   </g>
-  <text x="72" y="363" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">Точный кеш</text>
-  <text x="901.6" y="363" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">59,92</text>
-  <text x="1227" y="363" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">6,435</text>
-  <text x="1525" y="363" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">≈2 288 760</text>
-  <text x="72" y="456" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">Сортировка</text>
-  <text x="636.89" y="456" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">24,72</text>
-  <text x="1227" y="456" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">2,730</text>
-  <text x="1525" y="456" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">209 172</text>
-  <text x="72" y="549" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">Интервалы порогов</text>
-  <text x="611.1" y="549" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">21,29</text>
-  <text x="1227" y="549" font-size="32" font-weight="700" fill="#0D172C" text-anchor="end">2,277</text>
-  <text x="1525" y="549" font-size="32" font-weight="700" fill="#0D172C" text-anchor="end">221 460</text>
-  <text x="72" y="642" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">Dense, Accelerate</text>
-  <text x="554.63" y="642" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">13,78</text>
-  <text x="1227" y="642" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">0,198</text>
-  <text x="1525" y="642" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">2 283 600</text>
-  <text x="72" y="753" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">На всех 10 000 изображениях теста класс совпал с расчётом сжатой модели в PyTorch.</text>
-  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Память массивов и рабочих буферов для одного изображения. Для точного кеша приведена оценка.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">11 / 12</text>
+  <text x="72" y="846" font-size="23" fill="#465673">Для N входов и M выходов в двух факторах r(N + M) параметров. В полной матрице их MN.</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">11 / 15</text>
 </svg>

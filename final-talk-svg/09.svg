@@ -1,40 +1,26 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
-  <g id="background">
-    <rect width="1600" height="900" fill="#FAF9F4" />
-  </g>
-  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">При ранге 8 обе модели точнее на CIFAR</text>
-  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">Сравниваем с Factor Dense. Ранг задаём для весов Dense и логитов маршрутов.</text>
-  <g id="table-grid" fill="none" stroke="#BEC6D4" stroke-width="2">
-    <path d="M72 302H1070M72 397H1070M72 492H1070M72 587H1070" />
-    <path d="M72 302H1070" stroke="#0D172C" />
-  </g>
-  <text x="72" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="start">Набор</text>
-  <text x="449" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="end">Эпох</text>
-  <text x="673" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="end">Factor Dense</text>
-  <text x="837" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="end">До суммы</text>
-  <text x="1063" y="278" font-size="25" font-weight="700" fill="#465673" text-anchor="end">После суммы</text>
-  <text x="72" y="362" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">CIFAR-10</text>
-  <text x="449" y="362" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">800</text>
-  <text x="673" y="362" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">44,60</text>
-  <text x="837" y="362" font-size="33" font-weight="700" fill="#164AF0" text-anchor="end">49,12</text>
-  <text x="1063" y="362" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">48,46</text>
-  <text x="72" y="457" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">Fashion-MNIST</text>
-  <text x="449" y="457" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">500</text>
-  <text x="673" y="457" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">85,92</text>
-  <text x="837" y="457" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">85,60</text>
-  <text x="1063" y="457" font-size="33" font-weight="700" fill="#164AF0" text-anchor="end">85,94</text>
-  <text x="72" y="552" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">CIFAR-100</text>
-  <text x="449" y="552" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">400</text>
-  <text x="673" y="552" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">17,73</text>
-  <text x="837" y="552" font-size="33" font-weight="700" fill="#164AF0" text-anchor="end">20,63</text>
-  <text x="1063" y="552" font-size="33" font-weight="400" fill="#0D172C" text-anchor="end">20,07</text>
-  <text x="1127" y="378" font-size="76" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">+4,52 п.п.</text>
-  <text x="1130" y="437" font-size="28" font-weight="700" fill="#0D172C" text-anchor="start">на CIFAR-10 у модели</text>
-  <text x="1130" y="475" font-size="28" font-weight="700" fill="#0D172C" text-anchor="start">с BiReLU до суммы</text>
-  <text x="1130" y="513" font-size="28" font-weight="700" fill="#0D172C" text-anchor="start">относительно Factor Dense</text>
-  <text x="72" y="675" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">Сравнение с полным Dense на CIFAR-10 при бюджете 1200 эпох</text>
-  <text x="72" y="735" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">Dense дал 50,81% при 570 570 параметрах, модель средних до суммы — 50,58% при 36 426.</text>
-  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Средняя точность на тесте, % по трём запускам. Четыре скрытых слоя, близкое число параметров в каждой строке.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">9 / 12</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect x="0" y="0" width="1600" height="900" fill="#FAF9F4"/>
+<text x="70" y="113" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="66" font-weight="700" text-anchor="start" letter-spacing="-2">Как меняется сложность первого слоя</text>
+<text x="72" y="176" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" text-anchor="start" letter-spacing="0">Для одной группы из N входов каждый из M нейронов хранит K явных маршрутов.</text>
+<text x="72" y="295" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">Точный кеш</text>
+<text x="72" y="413" fill="#0D172C" font-family="Times New Roman, serif" font-size="83" font-weight="400" text-anchor="start" letter-spacing="0">O(NM)</text>
+<text x="72" y="487" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" text-anchor="start" letter-spacing="0">Каждый нейрон вычисляет</text>
+<text x="72" y="529" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" text-anchor="start" letter-spacing="0">отклик для каждого входа.</text>
+<text x="704" y="295" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">После компиляции</text>
+<text x="704" y="413" fill="#164AF0" font-family="Times New Roman, serif" font-size="83" font-weight="400" text-anchor="start" letter-spacing="0">O(N + M + MK)</text>
+<text x="704" y="485" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0">N</text>
+<text x="803" y="485" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="start" letter-spacing="0">один проход по входам</text>
+<text x="704" y="537" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0">M</text>
+<text x="803" y="537" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="start" letter-spacing="0">накопление сумм и запросы по порогам</text>
+<text x="704" y="589" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0">MK</text>
+<text x="803" y="589" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="start" letter-spacing="0">поправки для явных маршрутов</text>
+<path d="M72 634L1527 634" stroke="#0D172C" stroke-width="2" fill="none"/>
+<text x="72" y="708" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="start" letter-spacing="0">CIFAR-10</text>
+<text x="72" y="766" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="400" text-anchor="start" letter-spacing="0">N = 3072,  M = 160,  K = 64</text>
+<text x="702" y="713" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="53" font-weight="700" text-anchor="start" letter-spacing="0">491 520</text>
+<path d="M918 688h109v-12l26 16-26 16v-12H918Z" fill="#FF612B"/>
+<text x="1089" y="713" fill="#164AF0" font-family="Arial, Helvetica, sans-serif" font-size="53" font-weight="700" text-anchor="start" letter-spacing="0">10 240</text>
+<text x="704" y="766" fill="#0D172C" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="start" letter-spacing="0">отдельных вычислений BiReLU на изображение</text>
+<text x="72" y="846" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0">После подготовки таблицы для 8-битных входов. Для J групп сложность составляет O(N + JM + MK).</text>
+<text x="1527" y="846" fill="#465673" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="end" letter-spacing="0">9 / 15</text>
 </svg>
