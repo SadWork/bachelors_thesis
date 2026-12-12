@@ -26,5 +26,5 @@
   <text x="1202" y="695" font-size="36" font-weight="700" fill="#0D172C" text-anchor="middle">BiReLU</text>
   <text x="72" y="767" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">Сравниваем точность, кросс-энтропию, расход памяти и время вывода.</text>
   <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Выбор чекпойнта по точности на валидации. Подгонка на обучающей выборке, итоговая оценка на тесте.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">4 / 11</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">4 / 12</text>
 </svg>

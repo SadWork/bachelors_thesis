@@ -39,5 +39,5 @@
   <text x="1043" y="617" font-size="30" font-weight="400" fill="#465673" text-anchor="start">На MNIST точнее Dense</text>
   <text x="1043" y="658" font-size="30" font-weight="400" fill="#465673" text-anchor="start">при обеих глубинах.</text>
   <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Один запуск, seed 0. Выбор по валидации. На MNIST обучение длилось 500 эпох, на CIFAR-10 — 2000.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">7 / 11</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">7 / 12</text>
 </svg>

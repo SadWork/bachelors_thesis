@@ -3,34 +3,36 @@
   <g id="background">
     <rect width="1600" height="900" fill="#FAF9F4" />
   </g>
-  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Что даёт компиляция обученной сети</text>
-  <text x="72" y="182" font-size="32" font-weight="400" fill="#465673" text-anchor="start">CIFAR-10, сравнение с точным кешем той же сети</text>
-  <text x="70" y="320" font-size="78" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">2,81×</text>
-  <text x="503" y="308" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">ускорение вывода</text>
-  <text x="70" y="462" font-size="78" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">10,3×</text>
-  <text x="503" y="450" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">сокращение памяти</text>
-  <text x="70" y="604" font-size="78" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">−0,35 п.п.</text>
-  <text x="503" y="592" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">изменение точности</text>
-  <g id="answer-branches" fill="none" stroke-width="4" transform="translate(358 -238) scale(1.16)">
-    <path stroke="#164AF0" d="M562 409C666 404 715 456 771 508 805 540 833 552 861 553" />
-    <path stroke="#FF612B" d="M562 468C666 463 715 515 771 536 805 550 833 556 861 556" />
-    <path stroke="#164AF0" d="M562 525C666 521 715 552 771 560 805 565 833 565 861 565" />
-    <path stroke="#FF612B" d="M562 588C666 592 715 561 771 553 805 548 833 548 861 548" />
-    <path stroke="#164AF0" d="M562 645C666 650 715 599 771 577 805 563 833 562 861 562" />
-    <path stroke="#FF612B" d="M562 703C666 708 715 656 771 604 805 572 833 570 861 570" />
+  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Задержка вывода на CPU</text>
+  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">CIFAR-10, Apple M3 Pro, один поток, FP32, seed 0. Медиана времени полного прохода за пакет.</text>
+  <text x="72" y="273" font-size="26" font-weight="700" fill="#465673" text-anchor="start">Метод</text>
+  <text x="432" y="273" font-size="26" font-weight="700" fill="#465673" text-anchor="start">1 изображение, мкс</text>
+  <text x="1227" y="273" font-size="26" font-weight="700" fill="#465673" text-anchor="end">128 изображений, мс</text>
+  <text x="1525" y="273" font-size="26" font-weight="700" fill="#465673" text-anchor="end">Память, байт</text>
+  <g id="chart-bars">
+    <path fill="#164AF0" d="M433 331h450.6v40H433ZM433 424h185.89v40H433ZM433 610h103.63v40H433Z" />
+    <path fill="#FF612B" d="M433 517h160.1v40H433Z" />
   </g>
-  <circle cx="1009.92" cy="236.43999999999994" r="18" fill="#164AF0" />
-  <circle cx="1009.92" cy="304.88" r="18" fill="#FF612B" />
-  <circle cx="1009.92" cy="371.0" r="18" fill="#164AF0" />
-  <circle cx="1009.92" cy="444.0799999999999" r="18" fill="#FF612B" />
-  <circle cx="1009.92" cy="510.19999999999993" r="18" fill="#164AF0" />
-  <circle cx="1009.92" cy="577.4799999999999" r="18" fill="#FF612B" />
-  <g id="large-answer" fill="#164AF0" transform="translate(358 -238) scale(1.16)">
-    <path d="M991 563C991 601 961 631 925 631 888 631 858 601 858 563 858 525 888 496 925 496 961 496 991 525 991 563Z" />
+  <g id="chart-axis">
+    <path fill="#0c142a" d="M430 301h3v370h-3Z" />
   </g>
-  <text x="72" y="715" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">Dense FP32 быстрее на этом CPU. При близком объёме хранения Factor Dense INT8</text>
-  <text x="72" y="754" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">точнее на CIFAR-10 и CIFAR-100. Проверим, сохранится ли ускорение на других CPU</text>
-  <text x="72" y="793" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">и для активаций с несколькими порогами.</text>
-  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">CPU Apple M3 Pro, FP32, пакет 1, seed 0. Изменение тестовой точности по трём запускам.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">11 / 11</text>
+  <text x="72" y="363" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">Точный кеш</text>
+  <text x="901.6" y="363" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">59,92</text>
+  <text x="1227" y="363" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">6,435</text>
+  <text x="1525" y="363" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">≈2 288 760</text>
+  <text x="72" y="456" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">Сортировка</text>
+  <text x="636.89" y="456" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">24,72</text>
+  <text x="1227" y="456" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">2,730</text>
+  <text x="1525" y="456" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">209 172</text>
+  <text x="72" y="549" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">Интервалы порогов</text>
+  <text x="611.1" y="549" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">21,29</text>
+  <text x="1227" y="549" font-size="32" font-weight="700" fill="#0D172C" text-anchor="end">2,277</text>
+  <text x="1525" y="549" font-size="32" font-weight="700" fill="#0D172C" text-anchor="end">221 460</text>
+  <text x="72" y="642" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">Dense, Accelerate</text>
+  <text x="554.63" y="642" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">13,78</text>
+  <text x="1227" y="642" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">0,198</text>
+  <text x="1525" y="642" font-size="32" font-weight="400" fill="#0D172C" text-anchor="end">2 283 600</text>
+  <text x="72" y="753" font-size="31" font-weight="700" fill="#0D172C" text-anchor="start">На всех 10 000 изображениях теста класс совпал с расчётом сжатой модели в PyTorch.</text>
+  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Память массивов и рабочих буферов для одного изображения. Для точного кеша приведена оценка.</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">11 / 12</text>
 </svg>

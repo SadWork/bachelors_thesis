@@ -42,5 +42,5 @@
   <text x="72" y="722" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">Здесь n и s задают число и сумму всех значений, а индексы «+» указывают на входы,</text>
   <text x="72" y="764" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">для которых wx + b &gt; 0. Умножаем сумму на c и добавляем поправки с весами p − c.</text>
   <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Формула точна для сжатых вероятностей Q с учётом округления. Замену P на Q оцениваем отдельно.</text>
-  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">6 / 11</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">6 / 12</text>
 </svg>
