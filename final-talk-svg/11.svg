@@ -29,8 +29,8 @@
     <path d="M991 563C991 601 961 631 925 631 888 631 858 601 858 563 858 525 888 496 925 496 961 496 991 525 991 563Z" />
   </g>
   <text x="72" y="715" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">Dense FP32 быстрее на этом CPU. При близком объёме хранения Factor Dense INT8</text>
-  <text x="72" y="754" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">точнее на CIFAR-10 и CIFAR-100. Следующий шаг — проверить другие CPU и активации</text>
-  <text x="72" y="793" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">с несколькими порогами.</text>
+  <text x="72" y="754" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">точнее на CIFAR-10 и CIFAR-100. Проверим, сохранится ли ускорение на других CPU</text>
+  <text x="72" y="793" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">и для активаций с несколькими порогами.</text>
   <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">CPU Apple M3 Pro, FP32, пакет 1, seed 0. Изменение тестовой точности по трём запускам.</text>
   <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">11 / 11</text>
 </svg>

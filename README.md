@@ -11,16 +11,16 @@
 | Статья | [PDF](article/article.pdf), [LaTeX](article/article.tex), [библиография](article/references.bib) |
 | Article in English | [PDF](article/article-en.pdf), [LaTeX](article/article-en.tex) |
 | Обзор литературы | [42 работы и связь с экспериментом](linkreview.md) |
-| Доклады | [O-slide](o-slide.pdf), [M-talk](m-talk.pdf), [слайды в SVG](m-talk-svg/), [текст выступлений](speaker-notes.md) |
+| Доклады | [O-slide](o-slide.pdf), [M-talk](m-talk.pdf), [текст выступлений](speaker-notes.md) |
+| Итоговый доклад | [Final-talk](final-talk.pdf), [слайды в SVG](final-talk-svg/), [текст выступления](final-talk-notes.md) |
 | Вычислительный эксперимент | [Код, протоколы и данные для воспроизведения](outputs/README.md) |
 
 ## Сборка PDF
 
-M-talk собирается из редактируемых SVG с помощью librsvg. Для статьи, O-slide и исходной версии доклада в Beamer используются TeX Live, XeLaTeX, Biber, latexmk и шрифты CM Unicode.
+Final-talk собирается из редактируемых SVG с помощью librsvg. Для статьи, O-slide и M-talk используются TeX Live, XeLaTeX, Biber, latexmk и шрифты CM Unicode.
 
 ```sh
 (cd article && latexmk -xelatex -interaction=nonstopmode -halt-on-error article.tex article-en.tex)
-latexmk -xelatex -interaction=nonstopmode -halt-on-error o-slide.tex
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -jobname=m-talk-beamer m-talk.tex
-rsvg-convert -f pdf -o m-talk.pdf m-talk-svg/*.svg
+latexmk -xelatex -interaction=nonstopmode -halt-on-error o-slide.tex m-talk.tex
+rsvg-convert -f pdf -o final-talk.pdf final-talk-svg/*.svg
 ```
