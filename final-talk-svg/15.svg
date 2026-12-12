@@ -3,14 +3,14 @@
   <g id="background">
     <rect width="1600" height="900" fill="#FAF9F4" />
   </g>
-  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Что даёт компиляция обученной сети</text>
-  <text x="72" y="182" font-size="32" font-weight="400" fill="#465673" text-anchor="start">CIFAR-10, сравнение с точным кешем той же сети</text>
-  <text x="70" y="320" font-size="78" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">2,81×</text>
-  <text x="503" y="308" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">ускорение вывода</text>
-  <text x="70" y="462" font-size="78" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">10,3×</text>
-  <text x="503" y="450" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">сокращение памяти</text>
-  <text x="70" y="604" font-size="78" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">−0,35 п.п.</text>
-  <text x="503" y="592" font-size="33" font-weight="700" fill="#0D172C" text-anchor="start">изменение точности</text>
+  <text x="70" y="113" font-size="66" font-weight="700" letter-spacing="-2">Результаты исследования</text>
+  <g font-size="35">
+    <text x="72" y="202"><tspan fill="#164AF0" font-weight="700">Предложен метод</tspan> компиляции обученного слоя</text>
+    <text x="72" y="249">статической маршрутизации с BiReLU до суммы.</text>
+    <text x="72" y="316" font-size="30" fill="#465673">Нейроны с разными порогами используют общие счётчики</text>
+    <text x="72" y="356" font-size="30" fill="#465673">и суммы. Отдельно вычисляем поправки для явных маршрутов.</text>
+  </g>
+  <g transform="translate(356 -39) scale(0.76)">
   <g id="answer-branches" fill="none" stroke-width="4" transform="translate(358 -238) scale(1.16)">
     <path stroke="#164AF0" d="M562 409C666 404 715 456 771 508 805 540 833 552 861 553" />
     <path stroke="#FF612B" d="M562 468C666 463 715 515 771 536 805 550 833 556 861 556" />
@@ -28,9 +28,21 @@
   <g id="large-answer" fill="#164AF0" transform="translate(358 -238) scale(1.16)">
     <path d="M991 563C991 601 961 631 925 631 888 631 858 601 858 563 858 525 888 496 925 496 961 496 991 525 991 563Z" />
   </g>
-  <text x="72" y="715" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">Dense FP32 быстрее на этом CPU. При близком объёме хранения Factor Dense INT8</text>
-  <text x="72" y="754" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">точнее на CIFAR-10 и CIFAR-100. Проверим, сохранится ли ускорение на других CPU</text>
-  <text x="72" y="793" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">и для активаций с несколькими порогами.</text>
-  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">CPU Apple M3 Pro, FP32, пакет 1, seed 0. Изменение тестовой точности по трём запускам.</text>
+  </g>
+  <path d="M72 435H1528" stroke="#BEC6D4" stroke-width="2"/>
+  <text x="72" y="491" font-size="32" font-weight="700">CIFAR-10 в сравнении с точным кешем той же сети</text>
+  <g font-size="72" font-weight="700" fill="#164AF0" letter-spacing="-2">
+    <text x="70" y="587">2,81×</text>
+    <text x="530" y="587">10,3×</text>
+    <text x="1045" y="587">−0,35 п.п.</text>
+  </g>
+  <g font-size="30">
+    <text x="72" y="638">ускорение вывода</text>
+    <text x="532" y="638">сокращение расхода памяти</text>
+    <text x="1047" y="638">изменение точности</text>
+    <text x="72" y="729" font-weight="700">На трёх наборах данных потеря точности составила от 0,14 до 0,35 п.п.</text>
+    <text x="72" y="779" font-size="28">Dense FP32 быстрее на CPU. При близком размере модели Factor Dense INT8 точнее на обоих CIFAR.</text>
+  </g>
+  <text x="72" y="846" font-size="23" fill="#465673">Apple M3 Pro, FP32, пакет 1, seed 0. Память массивов и рабочих буферов. Точность на тесте по трём запускам.</text>
   <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">15 / 15</text>
 </svg>
