@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
+  <g id="background">
+    <rect width="1600" height="900" fill="#FAF9F4" />
+  </g>
+  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Общие статистики для разных порогов</text>
+  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">Каждый нейрон усредняет отклики BiReLU по обученным вероятностям маршрутов.</text>
+  <defs>
+    <circle id="bullet" cx="0" cy="224" r="11" />
+  </defs>
+  <g id="excess-storage" transform="translate(31 -211) scale(1.52 1.10)">
+    <path fill="#FF612B" d="M150 553C170 553 183 560 198 575L220 597C240 612 264 616 293 616H758C787 616 811 607 831 588L853 566C868 553 881 549 898 553 884 555 873 562 861 574L839 597C817 619 790 628 758 628H293C261 628 234 620 212 602L190 580C177 567 165 559 150 553Z" />
+  </g>
+  <g id="overall-total" transform="translate(31 -211) scale(1.52 1.10)">
+    <path fill="#164AF0" d="M77 526H134C152 526 164 520 178 506L201 483C225 458 256 444 293 444H758C795 444 826 458 850 483L873 506C887 520 900 526 918 526H990V559H918C890 559 868 550 848 530L825 508C807 491 785 483 758 483H293C266 483 244 491 226 508L203 530C183 550 161 559 134 559H77Z" />
+  </g>
+  <g id="continuation-dots" fill="#0b1426" font-size="9" transform="translate(31 -211) scale(1.52 1.10)">
+    <use x="53" y="225" xlink:href="#bullet" fill="#164AF0" />
+    <use x="53" y="260" xlink:href="#bullet" fill="#FF612B" />
+    <use x="53" y="295" xlink:href="#bullet" fill="#164AF0" />
+    <use x="53" y="331" xlink:href="#bullet" fill="#164AF0" />
+    <use x="53" y="366" xlink:href="#bullet" fill="#FF612B" />
+    <use x="53" y="401" xlink:href="#bullet" fill="#164AF0" />
+  </g>
+  <text x="812" y="253" font-size="35" font-weight="700" fill="#164AF0" text-anchor="middle">Общие суммы по группам, свой порог для каждого нейрона</text>
+  <text x="812" y="441" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">Поправка для явных маршрутов</text>
+  <text x="76" y="541" font-size="25" font-weight="700" fill="#465673" text-anchor="start">Входы</text>
+  <text x="1534" y="541" font-size="25" font-weight="700" fill="#465673" text-anchor="end">Выход</text>
+  <text x="72" y="690" font-size="90" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">2,81×</text>
+  <text x="72" y="743" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">ускорение вывода</text>
+  <text x="559" y="690" font-size="90" font-weight="700" fill="#164AF0" text-anchor="start" letter-spacing="-3">10,3×</text>
+  <text x="559" y="743" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">сокращение памяти</text>
+  <text x="1051" y="690" font-size="90" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-3">−0,35 п.п.</text>
+  <text x="1051" y="743" font-size="32" font-weight="700" fill="#0D172C" text-anchor="start">изменение точности</text>
+  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">CIFAR-10. Сравнение с точным кешем. Точность по трём запускам. CPU Apple M3 Pro, FP32, пакет 1, seed 0.</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">2 / 11</text>
+</svg>

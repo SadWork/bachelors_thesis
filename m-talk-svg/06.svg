@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
+  <g id="background">
+    <rect width="1600" height="900" fill="#FAF9F4" />
+  </g>
+  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Как вычислить сумму BiReLU по порогу</text>
+  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">Счётчики и суммы для каждого интервала вычисляем один раз на патч.</text>
+  <g id="timeline-dots" fill="#164AF0">
+    <circle cx="231.0" cy="326" r="10.04" />
+    <circle cx="347.0" cy="326" r="11.08" />
+    <circle cx="521.0" cy="326" r="12.64" />
+    <circle cx="579.0" cy="326" r="13.16" />
+    <circle cx="695.0" cy="326" r="14.2" />
+    <circle cx="869.0" cy="326" r="15.76" />
+    <circle cx="1043.0" cy="326" r="17.32" />
+    <circle cx="1391.0" cy="326" r="20.439999999999998" />
+    <circle cx="1449.0" cy="326" r="20.96" />
+  </g>
+  <text x="231.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">20</text>
+  <text x="347.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">40</text>
+  <text x="521.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">70</text>
+  <text x="579.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">80</text>
+  <text x="695.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">100</text>
+  <text x="869.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">130</text>
+  <text x="1043.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">160</text>
+  <text x="1391.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">220</text>
+  <text x="1449.0" y="282" font-size="26" font-weight="700" fill="#0D172C" text-anchor="middle">230</text>
+  <g id="timeline-axis" fill="#0e172d">
+    <path d="M96 366H1500V357L1524 368L1500 379V370H96Z" />
+  </g>
+  <g id="vertical-markers" fill="#FF612B">
+    <path d="M634.0 253h6v146h-6Z" />
+    <path d="M1098.0 253h6v146h-6Z" />
+  </g>
+  <text x="637.0" y="235" font-size="29" font-weight="700" fill="#BA3D14" text-anchor="middle">90</text>
+  <text x="1101.0" y="235" font-size="29" font-weight="700" fill="#BA3D14" text-anchor="middle">170</text>
+  <text x="354" y="450" font-size="28" font-weight="700" fill="#164AF0" text-anchor="middle">4 пикселя, сумма 210</text>
+  <text x="869" y="450" font-size="28" font-weight="700" fill="#164AF0" text-anchor="middle">3 пикселя, сумма 390</text>
+  <text x="1310" y="450" font-size="28" font-weight="700" fill="#164AF0" text-anchor="middle">2 пикселя, сумма 450</text>
+  <text x="72" y="526" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">При w &gt; 0 для порога 90 берём два правых интервала, а для порога 170 — последний.</text>
+  <text x="72" y="639" font-family="Times New Roman, serif" font-size="53"><tspan dy="0" font-size="53">∑</tspan><tspan dy="12" font-size="33">i</tspan><tspan dy="-12" font-size="53" dx="13">g(w x</tspan><tspan dy="12" font-size="33">i</tspan><tspan dy="-12" font-size="53" dx="13">+ b) = 0,5(ws + bn) + 1,5(ws</tspan><tspan dy="12" font-size="33">+</tspan><tspan dy="-12" font-size="53" dx="13">+ bn</tspan><tspan dy="12" font-size="33">+</tspan><tspan dy="-12" font-size="53">)</tspan></text>
+  <text x="72" y="722" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">Здесь n и s задают число и сумму всех значений, а индексы «+» указывают на входы,</text>
+  <text x="72" y="764" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">для которых wx + b &gt; 0. Умножаем сумму на c и добавляем поправки с весами p − c.</text>
+  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Формула точна для сжатых вероятностей Q с учётом округления. Замену P на Q оцениваем отдельно.</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">6 / 11</text>
+</svg>

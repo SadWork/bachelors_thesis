@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
+  <g id="background">
+    <rect width="1600" height="900" fill="#FAF9F4" />
+  </g>
+  <defs>
+    <path id="matrix-cell" d="M0 224H46V270H0Z" />
+    <path id="terminal" d="M13 224A13 13 0 1 1 13 250 13 13 0 1 1 13 224Z" />
+  </defs>
+  <g id="matrix" font-size="9" transform="translate(102 -321) scale(1.43)">
+    <g id="matrix-connections" fill="none" stroke="#164AF0" stroke-width="3">
+      <path d="M750 395C790 394 817 400 840 420S884 459 984 459" />
+      <path d="M750 420C790 419 817 425 840 444S884 473 984 459" />
+      <path d="M750 451C790 451 817 453 840 463S884 475 984 459" />
+      <path d="M750 512C790 513 817 509 840 497S884 466 984 459" />
+      <path d="M750 537C790 538 817 533 840 520S884 473 984 459" />
+      <path d="M750 563C790 564 817 558 840 545S884 531 984 544" />
+      <path d="M750 588C790 589 817 583 840 567S884 544 984 544" />
+    </g>
+    <g id="matrix-columns" fill="#164AF0">
+      <use x="540" y="151" xlink:href="#matrix-cell" />
+      <use x="596" y="151" xlink:href="#matrix-cell" />
+      <use x="650" y="151" xlink:href="#matrix-cell" />
+      <use x="705" y="151" xlink:href="#matrix-cell" />
+      <use x="540" y="208" xlink:href="#matrix-cell" />
+      <use x="650" y="208" xlink:href="#matrix-cell" />
+      <use x="705" y="208" xlink:href="#matrix-cell" />
+      <use x="540" y="266" xlink:href="#matrix-cell" />
+      <use x="596" y="266" xlink:href="#matrix-cell" />
+      <use x="650" y="266" xlink:href="#matrix-cell" />
+      <use x="540" y="324" xlink:href="#matrix-cell" />
+      <use x="596" y="324" xlink:href="#matrix-cell" />
+      <use x="650" y="324" xlink:href="#matrix-cell" />
+      <use x="705" y="324" xlink:href="#matrix-cell" />
+    </g>
+    <g id="matrix-selected-cells" fill="#FF612B">
+      <use x="596" y="208" xlink:href="#matrix-cell" />
+      <use x="705" y="266" xlink:href="#matrix-cell" />
+    </g>
+    <g id="matrix-terminals" fill="#FF612B">
+      <use x="971" y="222" xlink:href="#terminal" />
+      <use x="971" y="306" xlink:href="#terminal" />
+    </g>
+  </g>
+  <text x="68" y="139" font-size="87" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-3">Компиляция</text>
+  <text x="68" y="228" font-size="87" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-3">статической</text>
+  <text x="68" y="317" font-size="87" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-3">маршрутизации</text>
+  <text x="68" y="406" font-size="87" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-3">с нелинейностью</text>
+  <text x="68" y="495" font-size="87" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-3">до агрегации</text>
+  <text x="72" y="614" font-size="34" font-weight="400" fill="#465673" text-anchor="start">Как ускорить вывод обученной сети и сократить</text>
+  <text x="72" y="659" font-size="34" font-weight="400" fill="#465673" text-anchor="start">расход памяти с минимальной потерей точности?</text>
+  <text x="72" y="782" font-size="37" font-weight="700" fill="#0D172C" text-anchor="start">Такшин А. И.</text>
+  <text x="72" y="834" font-size="30" font-weight="400" fill="#0D172C" text-anchor="start">Научный руководитель — Синильщиков И. В.</text>
+</svg>

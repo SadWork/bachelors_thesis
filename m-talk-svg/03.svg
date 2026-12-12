@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
+  <g id="background">
+    <rect width="1600" height="900" fill="#FAF9F4" />
+  </g>
+  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Ближайшие работы</text>
+  <a xlink:href="https://proceedings.mlr.press/v139/tay21a.html">
+    <text x="72" y="253" font-size="34" font-weight="700" fill="#164AF0" text-anchor="start">Synthesizer, 2021</text>
+  </a>
+  <a xlink:href="https://arxiv.org/abs/2404.19756">
+    <text x="72" y="405" font-size="34" font-weight="700" fill="#164AF0" text-anchor="start">KAN, 2025</text>
+  </a>
+  <a xlink:href="https://arxiv.org/abs/2602.03879">
+    <text x="292" y="405" font-size="34" font-weight="700" fill="#164AF0" text-anchor="start">TruKAN, 2026</text>
+  </a>
+  <a xlink:href="https://proceedings.mlr.press/v235/ribar24a.html">
+    <text x="72" y="558" font-size="34" font-weight="700" fill="#164AF0" text-anchor="start">SparQ, 2024</text>
+  </a>
+  <a xlink:href="https://arxiv.org/abs/2610.30951">
+    <text x="315" y="558" font-size="34" font-weight="700" fill="#164AF0" text-anchor="start">OpenAttention, 2026</text>
+  </a>
+  <text x="750" y="233" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">Логиты маршрутов не зависят от входа.</text>
+  <text x="750" y="275" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">Их можно задать произведением двух матриц.</text>
+  <text x="750" y="385" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">Каждое ребро применяет одномерную</text>
+  <text x="750" y="427" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">функцию до суммирования.</text>
+  <text x="750" y="537" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">Вклад отброшенных позиций внимания</text>
+  <text x="750" y="579" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">оценивают по общей статистике.</text>
+  <g id="calibration-divider">
+    <path fill="#BEC6D4" d="M72 321h1456v2H72Z" />
+  </g>
+  <g id="attention-divider">
+    <path fill="#BEC6D4" d="M72 472h1456v2H72Z" />
+  </g>
+  <g id="attention-marker">
+    <path fill="#164AF0" d="M72 637h1456v5H72Z" />
+  </g>
+  <text x="72" y="714" font-size="34" font-weight="700" fill="#164AF0" text-anchor="start">Вклад работы</text>
+  <text x="72" y="764" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">Компилятор вычисляет сумму BiReLU для разных порогов нейронов</text>
+  <text x="72" y="804" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">по одним и тем же счётчикам и суммам входных значений.</text>
+  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start" />
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">3 / 11</text>
+</svg>

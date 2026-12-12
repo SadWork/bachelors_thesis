@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Arial, Helvetica, sans-serif" fill="#0D172C">
+  <g id="background">
+    <rect width="1600" height="900" fill="#FAF9F4" />
+  </g>
+  <text x="70" y="113" font-size="66" font-weight="700" fill="#0D172C" text-anchor="start" letter-spacing="-2">Как сжать маршруты одного патча</text>
+  <text x="72" y="176" font-size="31" font-weight="400" fill="#465673" text-anchor="start">Пример для одного нейрона. Из девяти вероятностей сохраняем две наибольшие.</text>
+  <g id="initial-mosaic">
+    <path fill="#141414" d="M110 238h116v106H110Z" />
+    <path fill="#282828" d="M228 238h116v106H228Z" />
+    <path fill="#FF612B" d="M346 238h116v106H346Z" />
+    <path fill="#505050" d="M110 346h116v106H110Z" />
+    <path fill="#646464" d="M228 346h116v106H228Z" />
+    <path fill="#828282" d="M346 346h116v106H346Z" />
+    <path fill="#a0a0a0" d="M110 454h116v106H110Z" />
+    <path fill="#FF612B" d="M228 454h116v106H228Z" />
+    <path fill="#e6e6e6" d="M346 454h116v106H346Z" />
+  </g>
+  <text x="168" y="303" font-size="33" font-weight="700" fill="white" text-anchor="middle">20</text>
+  <text x="286" y="303" font-size="33" font-weight="700" fill="white" text-anchor="middle">40</text>
+  <text x="404" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">70</text>
+  <text x="168" y="411" font-size="33" font-weight="700" fill="white" text-anchor="middle">80</text>
+  <text x="286" y="411" font-size="33" font-weight="700" fill="white" text-anchor="middle">100</text>
+  <text x="404" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">130</text>
+  <text x="168" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">160</text>
+  <text x="286" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">220</text>
+  <text x="404" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">230</text>
+  <text x="286" y="620" font-size="32" font-weight="700" fill="#0D172C" text-anchor="middle">Пиксели патча 3 × 3</text>
+  <g id="expanded-mosaic">
+    <path fill="#DCE7FF" d="M623 238h116v106H623Z" />
+    <path fill="#AEC6FF" d="M741 238h116v106H741Z" />
+    <path fill="#FF612B" d="M859 238h116v106H859Z" />
+    <path fill="#CADAFF" d="M623 346h116v106H623Z" />
+    <path fill="#7297FF" d="M741 346h116v106H741Z" />
+    <path fill="#E6EEFF" d="M859 346h116v106H859Z" />
+    <path fill="#8DAEFF" d="M623 454h116v106H623Z" />
+    <path fill="#FF612B" d="M741 454h116v106H741Z" />
+    <path fill="#456FDF" d="M859 454h116v106H859Z" />
+  </g>
+  <text x="681" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,04</text>
+  <text x="799" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,07</text>
+  <text x="917" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,28</text>
+  <text x="681" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,05</text>
+  <text x="799" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,10</text>
+  <text x="917" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,03</text>
+  <text x="681" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,09</text>
+  <text x="799" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,22</text>
+  <text x="917" y="519" font-size="33" font-weight="700" fill="white" text-anchor="middle">0,12</text>
+  <text x="799" y="620" font-size="32" font-weight="700" fill="#0D172C" text-anchor="middle">Вероятности P</text>
+  <g id="corrected-mosaic">
+    <path fill="#C5D8FF" d="M1136 238h116v106H1136Z" />
+    <path fill="#C5D8FF" d="M1254 238h116v106H1254Z" />
+    <path fill="#FF612B" d="M1372 238h116v106H1372Z" />
+    <path fill="#C5D8FF" d="M1136 346h116v106H1136Z" />
+    <path fill="#C5D8FF" d="M1254 346h116v106H1254Z" />
+    <path fill="#C5D8FF" d="M1372 346h116v106H1372Z" />
+    <path fill="#C5D8FF" d="M1136 454h116v106H1136Z" />
+    <path fill="#FF612B" d="M1254 454h116v106H1254Z" />
+    <path fill="#C5D8FF" d="M1372 454h116v106H1372Z" />
+  </g>
+  <text x="1194" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
+  <text x="1312" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
+  <text x="1430" y="303" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,28</text>
+  <text x="1194" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
+  <text x="1312" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
+  <text x="1430" y="411" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
+  <text x="1194" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
+  <text x="1312" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">0,22</text>
+  <text x="1430" y="519" font-size="33" font-weight="700" fill="#0D172C" text-anchor="middle">c</text>
+  <text x="1312" y="620" font-size="32" font-weight="700" fill="#0D172C" text-anchor="middle">После сжатия Q</text>
+  <path id="right-arrow" d="M0 234H36V224L57 243 36 263V252H0Z" transform="translate(1010 100) scale(1.23)" fill="#164AF0" />
+  <text x="72" y="716" font-size="49" font-weight="700" fill="#0D172C" text-anchor="start">0,28 и 0,22</text>
+  <text x="72" y="769" font-size="32" font-weight="400" fill="#0D172C" text-anchor="start">Храним отдельно.</text>
+  <text x="685" y="716" font-size="49" font-weight="700" fill="#164AF0" text-anchor="start">c = 0,50 / 7 ≈ 0,0714</text>
+  <text x="685" y="769" font-size="29" font-weight="400" fill="#0D172C" text-anchor="start">Остаточную массу делим поровну между семью входами.</text>
+  <text x="72" y="846" font-size="23" font-weight="400" fill="#465673" text-anchor="start">Оранжевым выделены два явных маршрута. При сжатии меняются только вероятности.</text>
+  <text x="1527" y="846" font-size="23" font-weight="700" fill="#465673" text-anchor="end">5 / 11</text>
+</svg>
